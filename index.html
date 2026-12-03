@@ -1060,6 +1060,47 @@ main{max-width:1900px!important;width:100%!important}
 @media(max-width:620px){
   #feed{grid-template-columns:1fr!important;gap:12px!important}
 }
+
+/* Restore original square lead-card proportions; fit four compact stories on its right */
+@media(min-width:901px){
+  .feature-layout{
+    grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:14px!important;
+  }
+  .feature-carousel{
+    width:100%!important;
+    aspect-ratio:1 / 1!important;
+    height:auto!important;
+    min-height:0!important;
+  }
+  .feature-slide{height:100%!important}
+  .feature-slide .feature-main{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+  }
+  .feature-side{
+    height:calc((100vw - 48px) * .55)!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:repeat(4,minmax(0,1fr))!important;
+    gap:10px!important;
+    min-height:0!important;
+  }
+  .feature-small{
+    min-height:0!important;
+    grid-template-columns:40% minmax(0,1fr)!important;
+    overflow:hidden!important;
+  }
+  .feature-small img{height:100%!important;min-height:0!important}
+  .feature-small .small-copy{padding:8px 12px!important}
+  .feature-small h3{font-size:clamp(13px,1.05vw,17px)!important;line-height:1.15!important}
+  .feature-small .pill-cat{font-size:11px!important;padding:4px 10px!important}
+  .feature-small .small-meta{font-size:11px!important;margin-top:3px!important}
+}
+@media(min-width:1900px){
+  .feature-side{height:calc(1852px * .55)!important}
+}
 </style>
 </head>
 <body>
