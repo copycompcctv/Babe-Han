@@ -946,6 +946,22 @@ nav.hide{transform:none!important}
   .head-action b{font-size:7px!important}
 }
 
+
+/* Hide partial-source warning and tighten content rhythm */
+#feed .note{display:none!important}
+main{padding-top:8px!important}
+#feature{margin-bottom:8px!important;gap:10px!important}
+#category-tiles{margin:6px 0 8px!important;gap:6px!important}
+#section-head{margin:7px 0 8px!important}
+#feed{gap:10px!important}
+@media(max-width:620px){
+ main{padding-top:6px!important}
+ #feature{margin-bottom:6px!important;gap:8px!important}
+ #category-tiles{margin:5px 0 7px!important;gap:5px!important}
+ #section-head{margin:6px 0 7px!important}
+ #feed{gap:9px!important}
+}
+
 </style>
 </head>
 <body>
@@ -960,7 +976,7 @@ nav.hide{transform:none!important}
         </div>
       </div>
       <div class="head-actions">
-        <button class="head-action" id="m-ref" aria-label="Muat ulang berita"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a8 8 0 1 1-2.34-5.66L20 9"/></svg></span><b>Muat Ulang</b></button>
+        <button class="head-action" id="m-ref" aria-label="Muat ulang berita"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3"/><path d="M20 20v-4h-4"/></svg></span><b>Muat Ulang</b></button>
         <button class="head-action" id="m-search" aria-label="Cari berita"><span class="round-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><b>Cari</b></button>
         <button class="head-action" id="m-home" aria-label="Beranda"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><b>Beranda</b></button>
       </div>
@@ -1088,7 +1104,7 @@ async function loadAll(){
   const fresh = [...unique.values()].sort((a,b) => (b.p || 0) - (a.p || 0));
   if (fresh.length){
     items = fresh; demo = false; st(CACHE_KEY, items.slice(0, 180));
-    loadMessage = failed ? `Sebagian sumber belum merespons. Berita dari sumber yang berhasil tetap ditampilkan (${fresh.length} berita).` : "";
+    loadMessage = ""; // Jangan tampilkan peringatan parsial; berita yang berhasil tetap ditampilkan.
   } else if (items.length){
     demo = false; loadMessage = "Koneksi portal berita sedang bermasalah. Menampilkan berita terakhir yang berhasil dimuat.";
   } else {
