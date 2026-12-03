@@ -1061,34 +1061,56 @@ main{max-width:1900px!important;width:100%!important}
   #feed{grid-template-columns:1fr!important;gap:12px!important}
 }
 
-/* Restore original square lead-card proportions; fit four compact stories on its right */
+/* Definitive geometry: square lead card measured from its own column */
 @media(min-width:901px){
   .feature-layout{
+    display:grid!important;
+    width:100%!important;
     grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;
-    align-items:start!important;
     gap:14px!important;
+    align-items:stretch!important;
+    container-type:inline-size!important;
   }
   .feature-carousel{
+    position:relative!important;
+    display:block!important;
     width:100%!important;
-    aspect-ratio:1 / 1!important;
     height:auto!important;
     min-height:0!important;
+    aspect-ratio:1 / 1!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
   }
-  .feature-slide{height:100%!important}
+  .feature-slide,.feature-slide.active{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+  }
   .feature-slide .feature-main{
+    position:relative!important;
     width:100%!important;
     height:100%!important;
     min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    box-sizing:border-box!important;
   }
   .feature-side{
-    height:calc((100vw - 48px) * .55)!important;
+    display:grid!important;
+    width:100%!important;
+    height:54.955cqw!important;
+    min-height:0!important;
     grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:repeat(4,minmax(0,1fr))!important;
     gap:10px!important;
-    min-height:0!important;
+    overflow:hidden!important;
+    align-self:start!important;
   }
   .feature-small{
+    height:100%!important;
     min-height:0!important;
+    max-height:none!important;
     grid-template-columns:40% minmax(0,1fr)!important;
     overflow:hidden!important;
   }
@@ -1097,58 +1119,6 @@ main{max-width:1900px!important;width:100%!important}
   .feature-small h3{font-size:clamp(13px,1.05vw,17px)!important;line-height:1.15!important}
   .feature-small .pill-cat{font-size:11px!important;padding:4px 10px!important}
   .feature-small .small-meta{font-size:11px!important;margin-top:3px!important}
-}
-@media(min-width:1900px){
-  .feature-side{height:calc(1852px * .55)!important}
-}
-
-/* Final desktop geometry fix: lead carousel is exactly square */
-@media(min-width:901px){
-  .feature-layout{
-    display:grid!important;
-    grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;
-    align-items:stretch!important;
-    gap:14px!important;
-  }
-  .feature-carousel{
-    width:100%!important;
-    height:calc((100vw - 48px) * .55)!important;
-    min-height:0!important;
-    max-height:none!important;
-    aspect-ratio:auto!important;
-    align-self:start!important;
-    overflow:hidden!important;
-  }
-  .feature-slide,
-  .feature-slide.active{
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-  }
-  .feature-slide .feature-main{
-    width:100%!important;
-    height:100%!important;
-    min-height:0!important;
-    max-height:none!important;
-    aspect-ratio:auto!important;
-  }
-  .feature-side{
-    height:calc((100vw - 48px) * .55)!important;
-    min-height:0!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:repeat(4,minmax(0,1fr))!important;
-    align-self:stretch!important;
-    overflow:hidden!important;
-  }
-  .feature-small{
-    height:100%!important;
-    min-height:0!important;
-    max-height:none!important;
-  }
-}
-@media(min-width:1900px){
-  .feature-carousel,.feature-side{height:calc((1900px - 48px) * .55)!important}
 }
 </style>
 </head>
