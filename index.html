@@ -802,6 +802,62 @@ nav.hide{transform:none!important}
  .brand-copy small{font-size:6.5px!important;letter-spacing:.06em!important}
 }
 
+
+/* Compact centered teal news controls with dimensional emoji icons */
+.category-tiles{
+ display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ gap:7px!important;align-items:center!important;margin:10px 0 12px!important;
+}
+.category-tile{
+ height:42px!important;min-height:42px!important;padding:5px 8px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:6px!important;white-space:nowrap!important;
+ border:1px solid rgba(81,225,203,.45)!important;border-radius:12px!important;
+ color:#fff!important;background:linear-gradient(145deg,#087e79,#075b61 58%,#06424f)!important;
+ box-shadow:0 4px 10px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 4px rgba(0,0,0,.18)!important;
+ font-size:11px!important;font-weight:800!important;line-height:1!important;
+}
+.category-tile:before{display:none!important}
+.category-tile span:last-child{position:static!important;overflow:visible!important;text-overflow:clip!important;text-shadow:0 1px 2px rgba(0,0,0,.35)!important}
+.category-tile .tile-emoji,.section-head .title-emoji{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif!important;
+ filter:drop-shadow(0 2px 1px rgba(0,0,0,.42)) drop-shadow(0 0 4px rgba(96,255,224,.22))!important;
+ text-shadow:0 2px 2px rgba(0,0,0,.35)!important;
+}
+.category-tile .tile-emoji{font-size:17px!important;line-height:1!important;flex:0 0 auto!important}
+.section-head{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:9px!important;flex-wrap:nowrap!important;
+ width:100%!important;margin:9px 0 13px!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.section-head .section-title,.section-head button{
+ min-height:34px!important;height:34px!important;padding:5px 12px!important;
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;gap:6px!important;border-radius:11px!important;
+ color:#fff!important;font-size:11px!important;font-weight:900!important;
+ line-height:1!important;white-space:nowrap!important;
+ background:linear-gradient(145deg,#12bda7,#078c83 58%,#056a70)!important;
+ border:1px solid rgba(118,255,225,.72)!important;
+ box-shadow:0 4px 11px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 4px rgba(0,0,0,.18)!important;
+}
+.section-head button{cursor:pointer!important}
+.section-head .title-emoji{font-size:16px!important;line-height:1!important}
+@media(max-width:900px){
+ .category-tiles{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important}
+ .category-tile{height:38px!important;min-height:38px!important;padding:4px 5px!important;font-size:10px!important;gap:4px!important}
+ .category-tile .tile-emoji{font-size:15px!important}
+}
+@media(max-width:620px){
+ .category-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ .category-tile{height:36px!important;min-height:36px!important;padding:4px 3px!important;font-size:9px!important;gap:4px!important}
+ .category-tile .tile-emoji{font-size:14px!important}
+ .section-head{gap:7px!important;margin:8px 0 11px!important}
+ .section-head .section-title,.section-head button{height:31px!important;min-height:31px!important;padding:4px 10px!important;font-size:10px!important}
+ .section-head .title-emoji{font-size:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1025,8 +1081,8 @@ function render(){
       // Beranda Semua dibatasi seperti tampilan kategori: tampilkan 12 berita terbaru saja.
       const homeList=list.slice(0,12);
       feature=featureCard(homeList[0],true)+'<div class="feature-side">'+homeList.slice(1,4).map(i=>featureCard(i)).join("")+'</div>';
-      const extras=[["Humor & Lucu","Lucu"],["Fashion","Fashion"],["Otomotif","Otomotif"],["Kesehatan","Sehat"],["Kuliner","Kuliner"],["Travel & Wisata","Wisata"],["Sains & Lingkungan","Sains"]];
-      tiles=extras.map(([c,label])=>'<button class="category-tile" style="--tile-color:'+COLORS[c]+'" data-cat2="'+esc(c)+'">'+iconSvg(c)+'<span>'+label+'</span></button>').join("");
+      const extras=[["Humor & Lucu","Lucu","😄"],["Fashion","Fashion","👕"],["Otomotif","Otomotif","🚘"],["Kesehatan","Sehat","💚"],["Kuliner","Kuliner","🍜"],["Travel & Wisata","Wisata","🛫"],["Sains & Lingkungan","Sains","🌿"]];
+      tiles=extras.map(([c,label,emoji])=>'<button class="category-tile" style="--tile-color:'+COLORS[c]+'" data-cat2="'+esc(c)+'"><span class="tile-emoji" aria-hidden="true">'+emoji+'</span><span>'+label+'</span></button>').join("");
       h=homeList.slice(4).map(card).join("");
     } else if(loading&&view!=="sv") h='<div class="empty">Memuat berita terbaru…</div>';
     else {
@@ -1037,7 +1093,7 @@ function render(){
   }
   $("#feature").innerHTML=feature;$("#feature").style.display=feature?"grid":"none";
   $("#category-tiles").innerHTML=tiles;$("#category-tiles").style.display=tiles?"grid":"none";
-  $("#section-head").innerHTML=homeAll&&items.length?'<span class="section-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg>Berita Terbaru</span><button id="see-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lihat Semua</button>':"";
+  $("#section-head").innerHTML=homeAll&&items.length?'<span class="section-title"><span class="title-emoji" aria-hidden="true">📣</span>Berita Terbaru</span><button id="see-all"><span class="title-emoji" aria-hidden="true">📋</span>Lihat Semua</button>':"";
   $("#section-head").style.display=$("#section-head").innerHTML?"flex":"none";
   $("#feed").innerHTML=h;
   $("#main")?.style;
