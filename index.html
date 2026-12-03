@@ -92,6 +92,7 @@ const SOURCES = {
   "Nasional":[["Antara Nasional","https://www.antaranews.com/rss/terkini.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"],["Kompas","https://rss.kompas.com/"],["Tempo","https://rss.tempo.co/"],["Republika","https://www.republika.co.id/rss"]],
   "Daerah":[["Antara Jawa Tengah","https://jateng.antaranews.com/rss/berita.xml"],["Antara Jawa Timur","https://jatim.antaranews.com/rss/berita.xml"],["Antara Jawa Barat","https://jabar.antaranews.com/rss/berita.xml"],["Tribun Jateng","https://jateng.tribunnews.com/rss"],["Tribun Jogja","https://jogja.tribunnews.com/rss"],["Suara Merdeka","https://www.suaramerdeka.com/rss"]],
   "Ekonomi":[["Antara Ekonomi","https://www.antaranews.com/rss/ekonomi.xml"],["CNN Indonesia","https://www.cnnindonesia.com/ekonomi/rss"],["Bisnis.com","https://www.bisnis.com/rss"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
+  "Bisnis":[["Bisnis.com","https://www.bisnis.com/rss"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"],["Antara Ekonomi","https://www.antaranews.com/rss/ekonomi.xml"]],
   "Keuangan":[["Detik Finance","https://rss.detik.com/index.php/finance"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
   "Politik":[["Antara Politik","https://www.antaranews.com/rss/politik.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"],["Kompas","https://rss.kompas.com/"],["Tempo","https://rss.tempo.co/"]],
   "Teknologi":[["Antara Tekno","https://www.antaranews.com/rss/tekno.xml"],["CNN Indonesia","https://www.cnnindonesia.com/teknologi/rss"],["Kompas Tekno","https://tekno.kompas.com/rss"],["DailySocial","https://dailysocial.id/feed"]],
@@ -101,10 +102,12 @@ const SOURCES = {
   "Pendidikan":[["Antara Humaniora","https://www.antaranews.com/rss/humaniora.xml"],["Kompas Edukasi","https://edukasi.kompas.com/rss"],["CNN Indonesia","https://www.cnnindonesia.com/edukasi/rss"]],
   "Gaya Hidup":[["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"],["CNN Indonesia","https://www.cnnindonesia.com/gaya-hidup/rss"],["Liputan6","https://www.liputan6.com/rss"]],
   "Viral":[["Detik","https://rss.detik.com/index.php/detikcom"],["Suara.com","https://www.suara.com/rss"],["Liputan6","https://www.liputan6.com/rss"]],
-  "Kriminal":[["Antara Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik News","https://rss.detik.com/index.php/detiknews"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]]
+  "Kriminal":[["Antara Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik News","https://rss.detik.com/index.php/detiknews"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]],
+  "Check Fakta":[["TurnBackHoax - Mafindo","https://turnbackhoax.id/feed/"],["Kompas Cek Fakta","https://www.kompas.com/cekfakta/rss"],["Tempo Cek Fakta","https://cekfakta.tempo.co/rss"]]
 };
-const COLORS = {Nasional:"#2f5bff",Daerah:"#0f9d78",Ekonomi:"#0f9d78",Keuangan:"#2f5bff",Politik:"#c2410c",Teknologi:"#2563eb",Cyber:"#7c3aed",Crypto:"#d99a00",Olahraga:"#0891b2",Pendidikan:"#0d9488","Gaya Hidup":"#db2777",Viral:"#e11d74",Kriminal:"#b91c1c"};
+const COLORS = {Bisnis:"#0f766e","Check Fakta":"#9333ea",Nasional:"#2f5bff",Daerah:"#0f9d78",Ekonomi:"#0f9d78",Keuangan:"#2f5bff",Politik:"#c2410c",Teknologi:"#2563eb",Cyber:"#7c3aed",Crypto:"#d99a00",Olahraga:"#0891b2",Pendidikan:"#0d9488","Gaya Hidup":"#db2777",Viral:"#e11d74",Kriminal:"#b91c1c"};
 const CATS = Object.keys(SOURCES);
+const HOME_CATS = ["Ekonomi","Politik","Teknologi","Bisnis","Kriminal","Check Fakta"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function ls(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d } catch(e){ return d } }
@@ -207,7 +210,7 @@ function render(){
   $("#chips").style.display = view === "home" ? "flex" : "none";
   $("#sbar").style.display = view === "cari" ? "block" : "none";
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
-  $("#chips").innerHTML = ["Semua", ...CATS].map(c => `<button class="chip ${c === cat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("");
+  $("#chips").innerHTML = ["Semua", ...HOME_CATS].map(c => `<button class="chip ${c === cat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("");
   let h = "";
   if (view === "kat"){
     h = '<div class="grid">' + CATS.map(c => `<button class="tile" style="--c:${COLORS[c]}" data-cat2="${c}">${c}</button>`).join("") + "</div>";
