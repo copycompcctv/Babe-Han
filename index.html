@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sorotan – Berita dari banyak sumber</title>
+<title>Babe Han – Baca Berita Pilihan</title>
 <meta name="theme-color" content="#0e1726">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -18,8 +18,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 #top{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top,0px);transition:transform .25s;border-bottom:1px solid var(--line)}
 #top.hide{transform:translateY(-100%)}
 .bar{max-width:720px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.03em}
-.logo i{font-style:normal;color:var(--ac)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}.brand-mark{width:42px;height:42px;flex:none;display:block}.brand-copy{display:flex;flex-direction:column;line-height:1.05}.logo{font-weight:800;font-size:21px;letter-spacing:-.03em}.tagline{font-size:10px;font-weight:700;color:var(--ac);letter-spacing:.01em;margin-top:4px}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 .ib:active{background:var(--chip)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -62,7 +61,18 @@ nav button.on{color:var(--ac);font-weight:700}
 <body>
 <header id="top">
   <div class="bar">
-    <div class="logo">Soro<i>tan</i></div>
+    <div class="brand" aria-label="Babe Han — Baca Berita Pilihan">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Maskot Babe Han">
+        <circle cx="32" cy="33" r="30" fill="#123d91" stroke="#279bff" stroke-width="2.5"/>
+        <path d="M12 25Q15 7 39 8Q53 9 56 21L48 25Q31 18 12 25Z" fill="#e21b2d" stroke="#8c1020" stroke-width="2" transform="rotate(-17 32 17)"/>
+        <path d="M17 29Q19 17 32 17Q46 17 48 31L45 48Q40 56 31 55Q20 53 18 44Z" fill="#eab184" stroke="#5b2b20" stroke-width="1.8"/>
+        <path d="M23 31q4-4 8 0M36 30q4-4 8 0" fill="none" stroke="#241b19" stroke-width="2" stroke-linecap="round"/>
+        <path d="M28 40q4-5 8 0q6-5 10 0q-4 8-10 3q-5 5-10-1" fill="#211714" stroke="#211714" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M43 40q7-8 12-2q-4 8-10 8" fill="none" stroke="#eab184" stroke-width="4" stroke-linecap="round"/>
+        <path d="M23 51q9 7 20-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-copy"><div class="logo">Babe Han</div><div class="tagline">Baca Berita Pilihan</div></div>
+    </div>
     <button class="ib" id="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
   </div>
   <div id="chips"></div>
