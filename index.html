@@ -768,6 +768,40 @@ nav.hide{transform:none!important}
  .chip.on{border-radius:10px!important}
 }
 
+
+/* Header cleanup: remove full-bleed separator and add a compact brand tagline */
+.masthead{border-bottom:0!important;box-shadow:none!important}
+.brand-lockup{gap:16px!important}
+.brand-copy{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:7px!important;max-width:470px!important;
+  padding:8px 0!important;color:#f4fbff!important;position:relative!important;z-index:3!important;
+}
+.brand-copy strong{
+  font-size:clamp(19px,2.15vw,30px)!important;line-height:1.12!important;
+  font-weight:900!important;letter-spacing:-.025em!important;
+  color:#f3fbff!important;text-shadow:0 2px 12px rgba(0,157,255,.35)!important;
+}
+.brand-copy span{font-size:clamp(12px,1.05vw,15px)!important;line-height:1.45!important;color:#c6e6ff!important;font-weight:600!important}
+.brand-copy small{font-size:10px!important;letter-spacing:.16em!important;font-weight:900!important;color:#55d7e8!important}
+.category-wrap{border-top:0!important}
+@media(max-width:900px){
+ .brand-lockup{gap:10px!important}
+ .brand-copy{max-width:340px!important;gap:5px!important}
+ .brand-copy strong{font-size:18px!important}
+ .brand-copy span{font-size:11px!important}
+ .brand-copy small{font-size:8px!important;letter-spacing:.1em!important}
+}
+@media(max-width:620px){
+ .mast-inner{gap:5px!important}
+ .brand-lockup{gap:7px!important;min-width:0!important}
+ .brand-mark{width:68px!important;height:66px!important;flex:none!important}
+ .brand-copy{max-width:calc(100vw - 180px)!important;padding:3px 0!important;gap:3px!important}
+ .brand-copy strong{font-size:12px!important;line-height:1.15!important}
+ .brand-copy span{font-size:9px!important;line-height:1.25!important}
+ .brand-copy small{font-size:6.5px!important;letter-spacing:.06em!important}
+}
+
 </style>
 </head>
 <body>
@@ -776,6 +810,11 @@ nav.hide{transform:none!important}
     <div class="mast-inner">
       <div class="brand-lockup">
         <img class="brand-mark" src="Babe%20Han%20Mascot%20Logo%20on%20Transparent%20Background.png" alt="Logo Babe Han">
+        <div class="brand-copy">
+          <strong>Kabar Pilihan, Lebih Dekat.</strong>
+          <span>Berita Indonesia dan dunia, dirangkum untuk Anda.</span>
+          <small>AKTUAL • INFORMATIF • TERPERCAYA</small>
+        </div>
       </div>
       <div class="head-actions">
         <button class="head-action" id="m-ref" aria-label="Muat ulang berita"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a8 8 0 1 1-2.34-5.66L20 9"/></svg></span><b>Muat Ulang</b></button>
