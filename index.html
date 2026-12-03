@@ -142,8 +142,8 @@ function st(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){}
 
 let items = [], cat = "Semua", view = "home", q = "", demo = false, loading = true;
 let loadMessage = "";
-let saved = ls("babe_han_saved", []);
-const CACHE_KEY = "babe_han_news_cache_v2";
+let saved = ls("sorotan_saved", []);
+const CACHE_KEY = "sorotan_news_cache_v2";
 const cachedNews = ls(CACHE_KEY, []);
 if (cachedNews.length) items = cachedNews;
 
