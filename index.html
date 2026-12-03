@@ -1172,7 +1172,7 @@ const SOURCES = {
   "Nasional":[["Antara Nasional","https://www.antaranews.com/rss/terkini.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"],["Kompas","https://rss.kompas.com/"],["Tempo","https://rss.tempo.co/"],["Republika","https://www.republika.co.id/rss"]],
   "Daerah":[["Antara Jawa Tengah","https://jateng.antaranews.com/rss/berita.xml"],["Antara Jawa Timur","https://jatim.antaranews.com/rss/berita.xml"],["Antara Jawa Barat","https://jabar.antaranews.com/rss/berita.xml"],["Tribun Jateng","https://jateng.tribunnews.com/rss"],["Tribun Jogja","https://jogja.tribunnews.com/rss"],["Suara Merdeka","https://www.suaramerdeka.com/rss"]],
   "Ekonomi":[["Antara Ekonomi","https://www.antaranews.com/rss/ekonomi.xml"],["CNN Indonesia","https://www.cnnindonesia.com/ekonomi/rss"],["Bisnis.com","https://www.bisnis.com/rss"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
-  "Bisnis":[["Bisnis.com","https://www.bisnis.com/rss"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"],["Antara Ekonomi","https://www.antaranews.com/rss/ekonomi.xml"]],
+  "Bisnis":[["Bisnis.com","https://www.bisnis.com/index.php?format=feed&type=rss"],["ANTARA Bisnis","https://www.antaranews.com/rss/ekonomi-bisnis.xml"],["Google News Bisnis","https://news.google.com/rss/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGx6TVdZU0FtbGtHZ0pKUkNnQVAB?hl=id&gl=ID&ceid=ID%3Aid&oc=11"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
   "Keuangan":[["Detik Finance","https://rss.detik.com/index.php/finance"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
   "Politik":[["Antara Politik","https://www.antaranews.com/rss/politik.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"],["Kompas","https://rss.kompas.com/"],["Tempo","https://rss.tempo.co/"]],
   "Teknologi":[["Antara Tekno","https://www.antaranews.com/rss/tekno.xml"],["CNN Indonesia","https://www.cnnindonesia.com/teknologi/rss"],["Kompas Tekno","https://tekno.kompas.com/rss"],["DailySocial","https://dailysocial.id/feed"]],
@@ -1182,7 +1182,7 @@ const SOURCES = {
   "Pendidikan":[["Antara Humaniora","https://www.antaranews.com/rss/humaniora.xml"],["Kompas Edukasi","https://edukasi.kompas.com/rss"],["CNN Indonesia","https://www.cnnindonesia.com/edukasi/rss"]],
   "Gaya Hidup":[["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"],["CNN Indonesia","https://www.cnnindonesia.com/gaya-hidup/rss"],["Liputan6","https://www.liputan6.com/rss"]],
   "Viral":[["Detik","https://rss.detik.com/index.php/detikcom"],["Suara.com","https://www.suara.com/rss"],["Liputan6","https://www.liputan6.com/rss"]],
-  "Kriminal":[["ANTARA Kriminalitas","https://www.antaranews.com/rss/metro-kriminalitas.xml"],["Indowarta Kriminal","https://indowarta.com/rss/category/kriminal"],["Detik News","https://news.detik.com/berita/rss"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]],
+  "Kriminal":[["ANTARA Kriminalitas","https://www.antaranews.com/rss/metro-kriminalitas.xml"],["ANTARA Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik Kriminal & Hukum","https://news.detik.com/berita/rss"],["CNN Indonesia Kriminal","https://www.cnnindonesia.com/nasional/rss"],["Google News Kriminal","https://news.google.com/rss/search?q=kriminal+OR+pembunuhan+OR+pencurian+OR+penipuan+OR+korupsi+Indonesia&hl=id&gl=ID&ceid=ID%3Aid"]],
   "Check Fakta":[["TurnBackHoax - Mafindo","https://turnbackhoax.id/feed/"],["Kompas Cek Fakta","https://www.kompas.com/cekfakta/rss"],["Tempo Cek Fakta","https://cekfakta.tempo.co/rss"]],
   "Humor & Lucu":[["Mojok","https://mojok.co/feed/"],["Hipwee","https://www.hipwee.com/feed/"],["Ngopibareng","https://www.ngopibareng.id/feed"]],
   "Fashion":[["Fimela","https://www.fimela.com/rss"],["Beautynesia","https://www.beautynesia.id/rss"],["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"]],
@@ -1203,7 +1203,7 @@ function st(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){}
 let items = [], cat = "Semua", view = "home", q = "", demo = false, loading = true;
 let loadMessage = "";
 let saved = ls("sorotan_saved", []);
-const CACHE_KEY = "sorotan_news_cache_v2";
+const CACHE_KEY = "sorotan_news_cache_v3";
 const cachedNews = ls(CACHE_KEY, []);
 if (cachedNews.length) items = cachedNews;
 
@@ -1223,7 +1223,7 @@ function toast(t){ const e = $("#toast"); e.textContent = t; e.style.display = "
 
 function isCrimeNews(item){
   const text = (item.t + " " + item.d).toLowerCase();
-  const crimeTerms = /\\b(pembunuh|pembunuhan|dibunuh|membunuh|penganiayaan|penganiaya|pengeroyokan|perampokan|perampok|begal|pencurian|pencuri|mencuri|curanmor|penjambretan|jambret|penipuan|menipu|penggelapan|korupsi|suap|gratifikasi|pemerasan|pemerkosaan|pelecehan seksual|kekerasan seksual|narkoba|narkotika|sabu|ganja|penyelundupan|perdagangan orang|penculikan|penyekapan|penembakan|penusukan|pembacokan|penikaman|pembakaran|tersangka|terdakwa|terpidana|ditangkap|penangkapan|ditahan|penahanan|buron|dpo|judi online|judol|phishing|scam|kejahatan siber|kejahatan digital|kasus kriminal|aksi kriminal|pelaku kejahatan|reskrim|polisi ungkap|polisi menangkap|polisi amankan pelaku|operasi tangkap tangan|ott kpk)\\b/i;
+  const crimeTerms = /\b(pembunuh|pembunuhan|dibunuh|membunuh|penganiayaan|penganiaya|pengeroyokan|perampokan|perampok|begal|pencurian|pencuri|mencuri|curanmor|penjambretan|jambret|penipuan|menipu|penggelapan|korupsi|suap|gratifikasi|pemerasan|pemerkosaan|pelecehan seksual|kekerasan seksual|narkoba|narkotika|sabu|ganja|penyelundupan|perdagangan orang|penculikan|penyekapan|penembakan|penusukan|pembacokan|penikaman|pembakaran|tersangka|terdakwa|terpidana|ditangkap|penangkapan|ditahan|penahanan|buron|dpo|judi online|judol|phishing|scam|kejahatan siber|kejahatan digital|kasus kriminal|aksi kriminal|pelaku kejahatan|reskrim|polisi ungkap|polisi menangkap|polisi amankan pelaku|operasi tangkap tangan|ott kpk)\b/i;
   return crimeTerms.test(text);
 }
 
@@ -1240,7 +1240,7 @@ async function fetchFeed(name, url, category){
       img: i.thumbnail || (i.enclosure && i.enclosure.link) || "",
       d: clean(i.description || i.content),
       p: new Date(i.pubDate || "").getTime()
-    })).filter(i => i.t && i.l && /^https?:\/\//i.test(i.l) && (category !== "Kriminal" || isCrimeNews(i)));
+    })).filter(i => i.t && i.l && /^https?:\/\//i.test(i.l) && (category !== "Kriminal" || name === "ANTARA Kriminalitas" || name === "Indowarta Kriminal" || isCrimeNews(i)));
   } finally { clearTimeout(timer); }
 }
 
