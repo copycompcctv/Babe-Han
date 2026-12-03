@@ -1278,7 +1278,8 @@ const SOURCES = {
   "Kesehatan":[["Antara Kesehatan","https://www.antaranews.com/rss/kesehatan.xml"],["CNN Indonesia Gaya Hidup","https://www.cnnindonesia.com/gaya-hidup/rss"],["Kompas Health","https://health.kompas.com/rss"]],
   "Kuliner":[["Detik Food","https://rss.detik.com/index.php/food"],["Kompas Food","https://food.detik.com/rss"],["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"]],
   "Travel & Wisata":[["Kompas Travel","https://travel.kompas.com/rss"],["CNN Indonesia Gaya Hidup","https://www.cnnindonesia.com/gaya-hidup/rss"],["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"]],
-  "Sains & Lingkungan":[["Antara Tekno","https://www.antaranews.com/rss/tekno.xml"],["Mongabay Indonesia","https://www.mongabay.co.id/feed/"],["National Geographic Indonesia","https://nationalgeographic.grid.id/rss"]]
+  "Sains & Lingkungan":[["Antara Tekno","https://www.antaranews.com/rss/tekno.xml"],["Mongabay Indonesia","https://www.mongabay.co.id/feed/"],["National Geographic Indonesia","https://nationalgeographic.grid.id/rss"]],
+  "Olahraga":[["ANTARA Olahraga","https://www.antaranews.com/rss/olahraga.xml"],["CNN Indonesia Olahraga","https://www.cnnindonesia.com/olahraga/rss"],["Google News Olahraga","https://news.google.com/rss/search?q=olahraga+OR+sepakbola+OR+badminton+OR+bulutangkis+Indonesia&hl=id&gl=ID&ceid=ID%3Aid"]]
 };
 const COLORS = {"Humor & Lucu":"#ea580c",Fashion:"#db2777",Otomotif:"#0f766e",Kesehatan:"#16a34a",Kuliner:"#d97706","Travel & Wisata":"#0284c7","Sains & Lingkungan":"#059669",Bisnis:"#0f766e","Check Fakta":"#9333ea",Nasional:"#2f5bff",Daerah:"#0f9d78",Ekonomi:"#0f9d78",Keuangan:"#2f5bff",Politik:"#c2410c",Teknologi:"#2563eb",Cyber:"#7c3aed",Crypto:"#d99a00",Olahraga:"#0891b2",Pendidikan:"#0d9488","Gaya Hidup":"#db2777",Viral:"#e11d74",Kriminal:"#b91c1c"};
 const CATS = Object.keys(SOURCES);
@@ -1291,7 +1292,7 @@ function st(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){}
 let items = [], cat = "Semua", view = "home", q = "", demo = false, loading = true;
 let loadMessage = "";
 let saved = ls("sorotan_saved", []);
-const CACHE_KEY = "sorotan_news_cache_v3";
+const CACHE_KEY = "sorotan_news_cache_v4";
 const cachedNews = ls(CACHE_KEY, []);
 if (cachedNews.length) items = cachedNews;
 
@@ -1402,7 +1403,8 @@ function iconSvg(name){
  "Kesehatan":'<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2 4.5 4.5 0 0 1 8 2c0 6.5-8 11-8 11Z"/><path d="M12 8v7m-3.5-3.5h7"/>',
  "Kuliner":'<path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v2M7 5l1 2m9-2-1 2"/>',
  "Travel & Wisata":'<path d="m3 11 18-8-8 18-2-8z"/><path d="m11 13 5-5"/>',
- "Sains & Lingkungan":'<path d="M12 21c-5-2-8-6-8-11 6-1 11 1 12 6 2-5 4-7 7-8 0 7-4 12-11 13Z"/><path d="M12 21v-8"/>'
+ "Sains & Lingkungan":'<path d="M12 21c-5-2-8-6-8-11 6-1 11 1 12 6 2-5 4-7 7-8 0 7-4 12-11 13Z"/><path d="M12 21v-8"/>',
+ "Olahraga":'<circle cx="12" cy="12" r="9"/><path d="m8 3 2 5-3 4 3 4-2 5m8-18-2 5 3 4-3 4 2 5M3 12h18"/>'
  };
  return '<svg class="category-icon" viewBox="0 0 24 24" aria-hidden="true">'+(p[name]||p.Semua)+'</svg>';
 }
@@ -1431,7 +1433,7 @@ function render(){
       // Beranda Semua dibatasi seperti tampilan kategori: tampilkan 12 berita terbaru saja.
       const homeList=list.slice(0,12);
       feature='<div class="feature-carousel">'+homeList.slice(0,4).map((i,n)=>'<div class="feature-slide'+(n===0?' active':'')+'">'+featureCard(i,true)+'</div>').join("")+'<button class="feature-arrow prev" data-feature-step="-1" aria-label="Berita sebelumnya">‹</button><button class="feature-arrow next" data-feature-step="1" aria-label="Berita berikutnya">›</button><div class="feature-dots">'+homeList.slice(0,4).map((_,n)=>'<button class="feature-dot'+(n===0?' active':'')+'" data-feature-go="'+n+'" aria-label="Slide '+(n+1)+'"></button>').join("")+'</div></div><div class="feature-side">'+homeList.slice(1,5).map(i=>featureCard(i)).join("")+'</div>';
-      const extras=[["Humor & Lucu","Lucu","😄"],["Fashion","Fashion","👕"],["Otomotif","Otomotif","🚘"],["Kesehatan","Kesehatan","💚"],["Kuliner","Kuliner","🍜"],["Travel & Wisata","Wisata","🛫"],["Sains & Lingkungan","Sains","🌿"]];
+      const extras=[["Humor & Lucu","Lucu","😄"],["Fashion","Fashion","👕"],["Otomotif","Otomotif","🚘"],["Kesehatan","Kesehatan","💚"],["Kuliner","Kuliner","🍜"],["Travel & Wisata","Wisata","🛫"],["Sains & Lingkungan","Sains","🌿"],["Olahraga","Olahraga","🏅"]];
       tiles=extras.map(([c,label,emoji])=>'<button class="category-tile" style="--tile-color:'+COLORS[c]+'" data-cat2="'+esc(c)+'"><span class="tile-emoji" aria-hidden="true">'+emoji+'</span><span>'+label+'</span></button>').join("");
       h=homeList.slice(4).map(card).join("");
     } else if(loading&&view!=="sv") h='<div class="empty">Memuat berita terbaru…</div>';
