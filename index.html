@@ -338,6 +338,37 @@ main{color:#102b50}
  .chip{padding:11px 12px;font-size:11px}
 }
 
+
+/* ===== Fix header background scope and restore original deep navy page ===== */
+html,body{background:#061735!important;background-image:none!important;color:#f5f8ff}
+body{background-attachment:initial!important}
+.masthead{
+  min-height:220px;
+  background:
+    radial-gradient(ellipse at 72% 18%,rgba(0,174,255,.20),transparent 34%),
+    radial-gradient(ellipse at 28% 100%,rgba(0,105,210,.18),transparent 40%),
+    linear-gradient(112deg,#04122f 0%,#061b40 52%,#071936 100%)!important;
+  border-bottom:1px solid rgba(0,145,255,.55)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.18)!important;
+  isolation:isolate;
+}
+.mast-inner{min-height:220px}
+.brand-lockup{background:transparent!important}
+.brand-mark{
+  background:transparent!important;
+  mix-blend-mode:screen!important;
+  filter:brightness(1.08) contrast(1.08) drop-shadow(0 5px 14px rgba(0,132,255,.22))!important;
+  object-fit:contain;
+}
+.category-wrap{
+  background:linear-gradient(180deg,#08285b,#041936)!important;
+  border-bottom:1px solid #087fe8!important;
+}
+main{background:transparent!important;color:#f5f8ff!important}
+#feed .empty,#feed .note{color:#dceaff}
+@media(max-width:900px){.masthead,.mast-inner{min-height:180px}}
+@media(max-width:620px){.masthead,.mast-inner{min-height:116px}}
+
 </style>
 </head>
 <body>
