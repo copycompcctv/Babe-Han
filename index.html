@@ -1061,23 +1061,23 @@ main{max-width:1900px!important;width:100%!important}
   #feed{grid-template-columns:1fr!important;gap:12px!important}
 }
 
-/* Definitive geometry: square lead card measured from its own column */
+/* Exact square dimensions from the actual left grid track */
 @media(min-width:901px){
   .feature-layout{
     display:grid!important;
-    width:100%!important;
     grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;
     gap:14px!important;
-    align-items:stretch!important;
+    align-items:start!important;
     container-type:inline-size!important;
   }
   .feature-carousel{
     position:relative!important;
     display:block!important;
     width:100%!important;
-    height:auto!important;
+    height:calc((100cqw - 14px) * 1.22 / 2.22)!important;
     min-height:0!important;
-    aspect-ratio:1 / 1!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
     box-sizing:border-box!important;
     overflow:hidden!important;
   }
@@ -1088,7 +1088,8 @@ main{max-width:1900px!important;width:100%!important}
     height:100%!important;
   }
   .feature-slide .feature-main{
-    position:relative!important;
+    position:absolute!important;
+    inset:0!important;
     width:100%!important;
     height:100%!important;
     min-height:0!important;
@@ -1099,7 +1100,7 @@ main{max-width:1900px!important;width:100%!important}
   .feature-side{
     display:grid!important;
     width:100%!important;
-    height:54.955cqw!important;
+    height:calc((100cqw - 14px) * 1.22 / 2.22)!important;
     min-height:0!important;
     grid-template-columns:minmax(0,1fr)!important;
     grid-template-rows:repeat(4,minmax(0,1fr))!important;
