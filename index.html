@@ -87,26 +87,35 @@ nav button.on{color:var(--ac);font-weight:700}
 <script>
 /* ====== PENGATURAN: ubah nama portal di <title> dan .logo, tambah sumber di sini ====== */
 const API = "https://api.rss2json.com/v1/api.json?rss_url=";
+/* Sumber berita RSS. Tautan berita tetap menuju portal aslinya. */
 const SOURCES = {
-  "Ekonomi":  [["Antara","https://www.antaranews.com/rss/ekonomi.xml"],["CNN Indonesia","https://www.cnnindonesia.com/ekonomi/rss"]],
-  "Keuangan": [["Detik Finance","https://rss.detik.com/index.php/finance"]],
-  "Politik":  [["Antara","https://www.antaranews.com/rss/politik.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]],
-  "Cyber":    [["The Hacker News","https://feeds.feedburner.com/TheHackersNews"],["BleepingComputer","https://www.bleepingcomputer.com/feed/"]],
-  "Crypto":   [["Cointelegraph","https://cointelegraph.com/rss"],["CoinDesk","https://www.coindesk.com/arc/outboundfeeds/rss/"]],
-  "Viral":    [["Detik","https://rss.detik.com/index.php/detikcom"]],
-  "Kriminal": [["Antara Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik News","https://rss.detik.com/index.php/detiknews"]]
+  "Nasional":[["Antara Nasional","https://www.antaranews.com/rss/terkini.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"],["Kompas","https://rss.kompas.com/"],["Tempo","https://rss.tempo.co/"],["Republika","https://www.republika.co.id/rss"]],
+  "Daerah":[["Antara Jawa Tengah","https://jateng.antaranews.com/rss/berita.xml"],["Antara Jawa Timur","https://jatim.antaranews.com/rss/berita.xml"],["Antara Jawa Barat","https://jabar.antaranews.com/rss/berita.xml"],["Tribun Jateng","https://jateng.tribunnews.com/rss"],["Tribun Jogja","https://jogja.tribunnews.com/rss"],["Suara Merdeka","https://www.suaramerdeka.com/rss"]],
+  "Ekonomi":[["Antara Ekonomi","https://www.antaranews.com/rss/ekonomi.xml"],["CNN Indonesia","https://www.cnnindonesia.com/ekonomi/rss"],["Bisnis.com","https://www.bisnis.com/rss"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
+  "Keuangan":[["Detik Finance","https://rss.detik.com/index.php/finance"],["Kontan","https://www.kontan.co.id/rss"],["CNBC Indonesia","https://www.cnbcindonesia.com/rss"]],
+  "Politik":[["Antara Politik","https://www.antaranews.com/rss/politik.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"],["Kompas","https://rss.kompas.com/"],["Tempo","https://rss.tempo.co/"]],
+  "Teknologi":[["Antara Tekno","https://www.antaranews.com/rss/tekno.xml"],["CNN Indonesia","https://www.cnnindonesia.com/teknologi/rss"],["Kompas Tekno","https://tekno.kompas.com/rss"],["DailySocial","https://dailysocial.id/feed"]],
+  "Cyber":[["The Hacker News","https://feeds.feedburner.com/TheHackersNews"],["BleepingComputer","https://www.bleepingcomputer.com/feed/"]],
+  "Crypto":[["Cointelegraph","https://cointelegraph.com/rss"],["CoinDesk","https://www.coindesk.com/arc/outboundfeeds/rss/"]],
+  "Olahraga":[["Antara Olahraga","https://www.antaranews.com/rss/olahraga.xml"],["CNN Indonesia","https://www.cnnindonesia.com/olahraga/rss"],["Bola.com","https://www.bola.com/rss"]],
+  "Pendidikan":[["Antara Humaniora","https://www.antaranews.com/rss/humaniora.xml"],["Kompas Edukasi","https://edukasi.kompas.com/rss"],["CNN Indonesia","https://www.cnnindonesia.com/edukasi/rss"]],
+  "Gaya Hidup":[["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"],["CNN Indonesia","https://www.cnnindonesia.com/gaya-hidup/rss"],["Liputan6","https://www.liputan6.com/rss"]],
+  "Viral":[["Detik","https://rss.detik.com/index.php/detikcom"],["Suara.com","https://www.suara.com/rss"],["Liputan6","https://www.liputan6.com/rss"]],
+  "Kriminal":[["Antara Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik News","https://rss.detik.com/index.php/detiknews"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]]
 };
-const COLORS = {Ekonomi:"#0f9d78",Keuangan:"#2f5bff",Politik:"#c2410c",Cyber:"#7c3aed",Crypto:"#d99a00",Viral:"#e11d74",Kriminal:"#b91c1c"};
+const COLORS = {Nasional:"#2f5bff",Daerah:"#0f9d78",Ekonomi:"#0f9d78",Keuangan:"#2f5bff",Politik:"#c2410c",Teknologi:"#2563eb",Cyber:"#7c3aed",Crypto:"#d99a00",Olahraga:"#0891b2",Pendidikan:"#0d9488","Gaya Hidup":"#db2777",Viral:"#e11d74",Kriminal:"#b91c1c"};
 const CATS = Object.keys(SOURCES);
-/* ======================================================================================== */
-
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function ls(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d } catch(e){ return d } }
 function st(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} }
 
 let items = [], cat = "Semua", view = "home", q = "", demo = false, loading = true;
+let loadMessage = "";
 let saved = ls("sorotan_saved", []);
+const CACHE_KEY = "sorotan_news_cache_v2";
+const cachedNews = ls(CACHE_KEY, []);
+if (cachedNews.length) items = cachedNews;
 
 function clean(h){
   const t = document.createElement("div"); t.innerHTML = h || "";
@@ -122,25 +131,48 @@ function ago(ms){
 }
 function toast(t){ const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 2200); }
 
+async function fetchFeed(name, url, category){
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 14000);
+  try {
+    const response = await fetch(API + encodeURIComponent(url), {signal: controller.signal, cache: "no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (data.status !== "ok" || !Array.isArray(data.items)) throw new Error(data.message || "RSS tidak tersedia");
+    return data.items.slice(0, 10).map(i => ({
+      t: i.title, l: i.link, c: category, s: name,
+      img: i.thumbnail || (i.enclosure && i.enclosure.link) || "",
+      d: clean(i.description || i.content),
+      p: new Date(i.pubDate || "").getTime()
+    })).filter(i => i.t && i.l && /^https?:\/\//i.test(i.l));
+  } finally { clearTimeout(timer); }
+}
+
 async function loadAll(){
-  loading = true; render();
+  loading = true; loadMessage = ""; render();
   const jobs = [];
-  CATS.forEach(c => SOURCES[c].forEach(([name, url]) => jobs.push(
-    fetch(API + encodeURIComponent(url)).then(r => r.json()).then(j => {
-      if (j.status !== "ok") throw new Error("feed");
-      return j.items.slice(0, 8).map(i => ({
-        t: i.title, l: i.link, c, s: name,
-        img: i.thumbnail || (i.enclosure && i.enclosure.link) || "",
-        d: clean(i.description || i.content),
-        p: new Date((i.pubDate || "").replace(" ", "T") + "Z").getTime()
-      }));
-    })
-  )));
-  const res = await Promise.allSettled(jobs);
-  items = res.filter(r => r.status === "fulfilled").flatMap(r => r.value).filter(i => i.t && i.l);
-  items.sort((a, b) => (b.p || 0) - (a.p || 0));
-  demo = items.length === 0;
-  if (demo) items = demoData();
+  CATS.forEach(category => SOURCES[category].forEach(([name, url]) => jobs.push({name, url, category})));
+  const results = [];
+  let cursor = 0, failed = 0;
+  async function worker(){
+    while (cursor < jobs.length){
+      const job = jobs[cursor++];
+      try { results.push(...await fetchFeed(job.name, job.url, job.category)); }
+      catch(e){ failed++; }
+    }
+  }
+  await Promise.all(Array.from({length: Math.min(4, jobs.length)}, () => worker()));
+  const unique = new Map();
+  results.forEach(item => { if (!unique.has(item.l)) unique.set(item.l, item); });
+  const fresh = [...unique.values()].sort((a,b) => (b.p || 0) - (a.p || 0));
+  if (fresh.length){
+    items = fresh; demo = false; st(CACHE_KEY, items.slice(0, 180));
+    loadMessage = failed ? `Sebagian sumber belum merespons. Berita dari sumber yang berhasil tetap ditampilkan (${fresh.length} berita).` : "";
+  } else if (items.length){
+    demo = false; loadMessage = "Koneksi portal berita sedang bermasalah. Menampilkan berita terakhir yang berhasil dimuat.";
+  } else {
+    demo = false; loadMessage = "Berita belum dapat dimuat. Periksa koneksi internet atau coba Muat ulang beberapa saat lagi.";
+  }
   loading = false; render();
 }
 
@@ -186,7 +218,7 @@ function render(){
     if (view === "cari"){ const k = q.toLowerCase(); list = k ? list.filter(i => (i.t + " " + i.d).toLowerCase().includes(k)) : []; }
     if (loading && view !== "sv") h = '<div class="empty">Memuat berita terbaru…</div>';
     else {
-      if (demo && view === "home") h += '<div class="note">Berita asli belum bisa dimuat, jadi ini tampilan contoh. Pastikan internet aktif lalu pilih Muat ulang di menu titik tiga.</div>';
+      if (loadMessage && (view === "home" || view === "sv")) h += '<div class="note">' + esc(loadMessage) + '</div>';
       h += list.map(card).join("");
       if (!list.length) h += `<div class="empty">${view === "sv" ? "Belum ada berita tersimpan. Tekan ikon penanda di kartu berita." : view === "cari" ? (q ? "Tidak ada hasil untuk pencarian ini." : "Ketik kata kunci untuk mencari berita.") : "Belum ada berita di kategori ini."}</div>`;
     }
