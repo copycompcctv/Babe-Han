@@ -267,6 +267,77 @@ main{max-width:1500px;padding:18px 24px 80px}
  .round-icon svg{width:21px;height:21px}
  .chip{font-size:11px}
 }
+
+/* ===== Clean modern tech masthead refresh ===== */
+body{
+  background-color:#eaf8ff;
+  background-image:
+    radial-gradient(ellipse at 72% 18%,rgba(255,255,255,.98) 0,rgba(255,255,255,.5) 19%,transparent 43%),
+    radial-gradient(ellipse at 16% 8%,rgba(0,220,255,.38) 0,transparent 34%),
+    linear-gradient(118deg,#dff8ff 0%,#8bdfff 28%,#167ed1 62%,#092f70 100%);
+  background-attachment:fixed;
+  color:#102b50;
+}
+:root{--bg:#eaf8ff;--card:#fff;--tx:#102b50;--mut:#55718f;--ac:#087fe8;--navy:#0754ad;--line:#c7e6f6;--chip:#d8f2ff;--soft:#e4f7ff;--shadow:0 12px 30px rgba(5,55,110,.12)}
+.masthead{
+  min-height:230px;
+  background:
+    radial-gradient(ellipse at 76% 8%,rgba(255,255,255,.92),transparent 27%),
+    radial-gradient(ellipse at 60% 110%,rgba(0,239,255,.5),transparent 43%),
+    linear-gradient(112deg,#e9fbff 0%,#a4eaff 27%,#238fda 59%,#0a3d86 100%);
+  border-bottom:1px solid rgba(0,111,196,.35);
+  box-shadow:0 12px 34px rgba(0,70,135,.13);
+}
+.mast-inner{max-width:1500px;min-height:230px;padding:24px 30px;gap:30px}
+.brand-lockup{gap:0}
+.brand-mark{
+  width:270px;height:184px;object-fit:contain;flex:none;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 8px 18px rgba(0,53,112,.2));
+}
+.brand-type,.brand-name,.brand-ribbon,.globe-art{display:none!important}
+.head-actions{gap:28px;margin-left:auto}
+.head-action{min-width:82px;gap:9px;color:#07366c;font-size:13px;font-weight:800}
+.head-action b{font-size:13px;letter-spacing:.01em}
+.round-icon{
+  width:66px;height:66px;border-radius:22px;display:grid;place-items:center;
+  color:#fff;border:1px solid rgba(255,255,255,.85);
+  background:linear-gradient(145deg,#0b8fe0 0%,#0755b7 56%,#073a83 100%);
+  box-shadow:0 8px 20px rgba(0,62,133,.22),inset 0 1px 0 rgba(255,255,255,.42);
+  transition:transform .18s,box-shadow .18s,filter .18s;
+}
+.head-action:hover .round-icon{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 12px 25px rgba(0,62,133,.3)}
+.round-icon svg{width:29px;height:29px;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#top{background:transparent;border:0;box-shadow:none}
+.category-wrap{background:linear-gradient(90deg,rgba(5,61,126,.96),rgba(0,139,206,.94),rgba(4,66,139,.96));border:0;padding:0 22px 10px}
+#chips{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:18px;backdrop-filter:blur(12px)}
+.chip{color:#f5fcff;font-size:14px;padding:17px 20px}
+.chip.on{background:linear-gradient(135deg,#fff,#d8f6ff);color:#0754ad;box-shadow:0 5px 14px rgba(0,27,75,.18)}
+main{color:#102b50}
+#sbar{background:rgba(255,255,255,.95);color:#102b50}
+.ib{background:linear-gradient(145deg,#fff,#e0f5ff);color:#0754ad;border:1px solid #b8e4f7;box-shadow:0 5px 14px rgba(0,64,125,.1)}
+@media(max-width:900px){
+ .masthead{min-height:180px}
+ .mast-inner{min-height:180px;padding:18px 20px}
+ .brand-mark{width:210px;height:145px}
+ .head-actions{gap:14px}
+ .head-action{min-width:65px;color:#07366c}
+ .round-icon{width:54px;height:54px;border-radius:18px}
+ .round-icon svg{width:25px;height:25px}
+}
+@media(max-width:620px){
+ .masthead{min-height:116px}
+ .mast-inner{min-height:116px;padding:10px 12px;gap:5px}
+ .brand-mark{width:112px;height:88px}
+ .head-actions{gap:7px}
+ .head-action{min-width:42px;gap:4px;font-size:9px}
+ .head-action b{font-size:9px}
+ .round-icon{width:38px;height:38px;border-radius:13px}
+ .round-icon svg{width:19px;height:19px}
+ .category-wrap{padding:0 8px 7px}
+ .chip{padding:11px 12px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -274,12 +345,8 @@ main{max-width:1500px;padding:18px 24px 80px}
   <div class="masthead">
     <div class="mast-inner">
       <div class="brand-lockup">
-        <img class="brand-mark" src="logo Babe Han.png" alt="Logo Babe Han">        <div class="brand-type">
-          <div class="brand-name">Babe Han</div>
-          <div class="brand-ribbon">Baca Berita Pilihan</div>
-        </div>
+        <img class="brand-mark" src="logo Babe Han.png" alt="Logo Babe Han">
       </div>
-      <div class="globe-art" aria-hidden="true"></div>
       <div class="head-actions">
         <button class="head-action" id="m-ref" aria-label="Muat ulang berita"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a8 8 0 1 1-2.34-5.66L20 9"/></svg></span><b>Muat Ulang</b></button>
         <button class="head-action" id="m-search" aria-label="Cari berita"><span class="round-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><b>Cari</b></button>
