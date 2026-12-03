@@ -1025,6 +1025,31 @@ nav.hide{transform:translateY(140%)!important}
  .category-tile{gap:5px!important;padding-left:4px!important;padding-right:4px!important}
  .category-tile span:last-child{max-width:calc(100% - 20px)!important;font-size:9px!important}
 }
+
+/* Homepage lead story carousel with four adjacent news cards */
+.feature-carousel{position:relative;min-width:0;min-height:470px;border-radius:17px;overflow:hidden}
+.feature-slide{position:absolute;inset:0;display:none}
+.feature-slide.active{display:block}
+.feature-slide .feature-main{height:100%;min-height:470px}
+.feature-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(3,25,57,.72);color:#fff;font-size:30px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
+.feature-arrow.prev{left:14px}.feature-arrow.next{right:14px}
+.feature-dots{position:absolute;z-index:4;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.feature-dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:rgba(255,255,255,.55);cursor:pointer}
+.feature-dot.active{width:22px;background:#54e0d0}
+.feature-side{grid-template-rows:repeat(4,minmax(0,1fr))!important}
+@media(max-width:900px){
+ .feature-carousel,.feature-slide .feature-main{min-height:380px}
+ .feature-side{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ .feature-carousel,.feature-slide .feature-main{min-height:300px}
+ .feature-side{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ .feature-small{grid-template-columns:1fr!important;grid-template-rows:90px auto!important;min-height:0!important}
+ .feature-small img{height:90px!important;min-height:90px!important}
+ .feature-small h3{font-size:12px!important}
+ .feature-small .small-copy{padding:7px!important}
+ .feature-arrow{width:34px;height:34px;font-size:25px}
+}
 </style>
 </head>
 <body>
@@ -1246,7 +1271,7 @@ function render(){
     if(homeAll&&!loading&&list.length){
       // Beranda Semua dibatasi seperti tampilan kategori: tampilkan 12 berita terbaru saja.
       const homeList=list.slice(0,12);
-      feature=featureCard(homeList[0],true)+'<div class="feature-side">'+homeList.slice(1,4).map(i=>featureCard(i)).join("")+'</div>';
+      feature='<div class="feature-carousel">'+homeList.slice(0,4).map((i,n)=>'<div class="feature-slide'+(n===0?' active':'')+'">'+featureCard(i,true)+'</div>').join("")+'<button class="feature-arrow prev" data-feature-step="-1" aria-label="Berita sebelumnya">‹</button><button class="feature-arrow next" data-feature-step="1" aria-label="Berita berikutnya">›</button><div class="feature-dots">'+homeList.slice(0,4).map((_,n)=>'<button class="feature-dot'+(n===0?' active':'')+'" data-feature-go="'+n+'" aria-label="Slide '+(n+1)+'"></button>').join("")+'</div></div><div class="feature-side">'+homeList.slice(1,5).map(i=>featureCard(i)).join("")+'</div>';
       const extras=[["Humor & Lucu","Lucu","😄"],["Fashion","Fashion","👕"],["Otomotif","Otomotif","🚘"],["Kesehatan","Kesehatan","💚"],["Kuliner","Kuliner","🍜"],["Travel & Wisata","Wisata","🛫"],["Sains & Lingkungan","Sains","🌿"]];
       tiles=extras.map(([c,label,emoji])=>'<button class="category-tile" style="--tile-color:'+COLORS[c]+'" data-cat2="'+esc(c)+'"><span class="tile-emoji" aria-hidden="true">'+emoji+'</span><span>'+label+'</span></button>').join("");
       h=homeList.slice(4).map(card).join("");
@@ -1265,13 +1290,27 @@ function render(){
   $("#main")?.style;
   $("main").style.paddingTop="20px";
 }
+
+function setFeatureSlide(index){
+  const slides=[...document.querySelectorAll(".feature-slide")];
+  const dots=[...document.querySelectorAll(".feature-dot")];
+  if(!slides.length)return;
+  const n=((index%slides.length)+slides.length)%slides.length;
+  slides.forEach((el,i)=>el.classList.toggle("active",i===n));
+  dots.forEach((el,i)=>el.classList.toggle("active",i===n));
+}
 function go(v){ view = v; window.scrollTo(0, 0); render(); if (v === "cari") $("#sbar").focus(); }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); 
   if (!e.target.closest("#menu") && !e.target.closest("#more")) $("#menu").classList.remove("open");
   if (!t) return;
-  if (t.dataset.v) go(t.dataset.v);
+  if (t.dataset.featureStep !== undefined){
+    const slides=[...document.querySelectorAll(".feature-slide")];
+    if(slides.length){let n=slides.findIndex(x=>x.classList.contains("active"));n=(n+Number(t.dataset.featureStep)+slides.length)%slides.length;setFeatureSlide(n);}
+  }
+  else if (t.dataset.featureGo !== undefined){setFeatureSlide(Number(t.dataset.featureGo));}
+  else if (t.dataset.v) go(t.dataset.v);
   else if (t.dataset.cat){ cat = t.dataset.cat; render(); }
   else if (t.dataset.cat2){ cat = t.dataset.cat2; go("home"); }
   else if (t.dataset.save){
