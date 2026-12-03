@@ -369,6 +369,122 @@ main{background:transparent!important;color:#f5f8ff!important}
 @media(max-width:900px){.masthead,.mast-inner{min-height:180px}}
 @media(max-width:620px){.masthead,.mast-inner{min-height:116px}}
 
+
+/* ===== Final header polish: compact logo, crisp icons, tighter category spacing ===== */
+.masthead{
+  min-height:0!important;
+  background:linear-gradient(112deg,#04122f 0%,#061b40 54%,#071936 100%)!important;
+  border-bottom:1px solid rgba(0,145,255,.48)!important;
+  box-shadow:none!important;
+  isolation:auto!important;
+}
+.mast-inner{
+  min-height:164px!important;
+  padding:8px 28px!important;
+  gap:18px!important;
+}
+.brand-lockup{gap:0!important;overflow:visible}
+.brand-mark{
+  width:176px!important;
+  height:148px!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  mix-blend-mode:screen!important;
+  filter:none!important;
+}
+.brand-type,.brand-name,.brand-ribbon,.globe-art{display:none!important}
+.head-actions{gap:22px!important}
+.head-action{
+  color:#f5f9ff!important;
+  min-width:76px!important;
+  gap:7px!important;
+  font-size:12px!important;
+  text-shadow:none!important;
+}
+.head-action b{
+  color:#f5f9ff!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  text-shadow:none!important;
+}
+.round-icon{
+  width:58px!important;height:58px!important;
+  border-radius:17px!important;
+  background:linear-gradient(145deg,#087bd0,#06458f)!important;
+  border:1px solid rgba(110,205,255,.72)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.round-icon svg{
+  width:27px!important;height:27px!important;
+  fill:none!important;stroke:#fff!important;
+  stroke-width:2.35!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:none!important;
+}
+.head-action:hover .round-icon{transform:translateY(-1px);filter:brightness(1.08)}
+.category-wrap{
+  margin-top:0!important;
+  padding:0 22px 7px!important;
+  background:linear-gradient(180deg,#08285b,#041936)!important;
+  border:0!important;
+  border-bottom:1px solid #087fe8!important;
+}
+#chips{
+  height:66px!important;
+  margin-top:0!important;
+  border-radius:17px!important;
+  border:1px solid rgba(65,166,255,.48)!important;
+  background:linear-gradient(100deg,#062c65,#041a3d 55%,#05275a)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.14)!important;
+  backdrop-filter:none!important;
+}
+.chip{
+  color:#f4f8ff!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  letter-spacing:0!important;
+  text-shadow:none!important;
+  gap:8px!important;
+}
+.chip .category-icon{
+  width:21px!important;height:21px!important;
+  stroke:#f4f8ff!important;
+  stroke-width:2.15!important;
+  opacity:1!important;
+  filter:none!important;
+}
+.chip.on{
+  background:linear-gradient(180deg,#f5fbff,#d9f1ff)!important;
+  color:#0754ad!important;
+  box-shadow:inset 0 0 0 1px #fff!important;
+}
+.chip.on .category-icon{stroke:#0754ad!important}
+main{padding-top:16px!important}
+@media(max-width:900px){
+  .mast-inner{min-height:142px!important;padding:7px 16px!important}
+  .brand-mark{width:148px!important;height:124px!important}
+  .head-actions{gap:12px!important}
+  .head-action{min-width:60px!important}
+  .round-icon{width:50px!important;height:50px!important;border-radius:15px!important}
+  #chips{height:59px!important;overflow-x:auto!important}
+  .chip{flex:none!important;padding:0 14px!important;font-size:13px!important}
+}
+@media(max-width:620px){
+  .mast-inner{min-height:104px!important;padding:6px 10px!important;gap:5px!important}
+  .brand-mark{width:100px!important;height:88px!important}
+  .head-actions{gap:5px!important}
+  .head-action{min-width:38px!important;gap:3px!important}
+  .head-action b{font-size:8px!important}
+  .round-icon{width:35px!important;height:35px!important;border-radius:11px!important}
+  .round-icon svg{width:19px!important;height:19px!important}
+  .category-wrap{padding:0 7px 6px!important}
+  #chips{height:48px!important;border-radius:13px!important}
+  .chip{padding:0 10px!important;font-size:11px!important;gap:6px!important}
+  .chip .category-icon{width:16px!important;height:16px!important}
+  main{padding-top:12px!important}
+}
+
 </style>
 </head>
 <body>
