@@ -232,6 +232,41 @@ main{max-width:1500px;padding:18px 24px 80px}
  .chip .category-icon{width:17px;height:17px}
  .chip.more-categories{padding:0 12px}
 }
+
+/* Typography and header proportions: compact desktop matching the supplied mockup */
+.brand-mark{width:164px;height:154px;object-fit:contain}
+.brand-lockup{gap:9px}
+.brand-name{font-size:clamp(48px,4.2vw,66px);letter-spacing:-.055em}
+.brand-ribbon{font-size:clamp(16px,1.25vw,21px);padding:6px 17px}
+.head-actions{gap:17px}
+.head-action{min-width:66px;gap:5px}
+.head-action b{font-size:12px}
+.round-icon{width:60px;height:60px}
+.round-icon svg{width:29px;height:29px}
+.chip{font-size:15px;gap:8px}
+.chip .category-icon{width:22px;height:22px}
+#section-head span{font-size:clamp(21px,2vw,29px)}
+#section-head button{font-size:13px}
+@media(max-width:900px){
+ .brand-mark{width:130px;height:124px}
+ .brand-name{font-size:48px}
+ .brand-ribbon{font-size:16px}
+ .head-actions{gap:8px}
+ .head-action b{font-size:11px}
+ .round-icon{width:48px;height:48px}
+ .chip{font-size:13px}
+}
+@media(max-width:620px){
+ .brand-mark{width:76px;height:76px}
+ .brand-name{font-size:31px}
+ .brand-ribbon{font-size:10px;padding:4px 8px}
+ .head-actions{gap:2px}
+ .head-action{min-width:36px}
+ .head-action b{font-size:8px}
+ .round-icon{width:33px;height:33px}
+ .round-icon svg{width:21px;height:21px}
+ .chip{font-size:11px}
+}
 </style>
 </head>
 <body>
