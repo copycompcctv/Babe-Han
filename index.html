@@ -66,26 +66,122 @@ nav button.on{color:var(--ac);background:var(--soft)}
 @media(max-width:620px){.bar{height:64px;padding:0 15px}.brand-mark{width:44px;height:44px}.logo{font-size:21px}#chips{padding:0 15px 11px;gap:7px}main{padding:13px 13px calc(94px + env(safe-area-inset-bottom,0px))}#feed{grid-template-columns:1fr;gap:13px}.card{border-radius:17px}.img,.ph{aspect-ratio:16/9}.cb{padding:13px 14px 12px}h2{font-size:16px}.sum{font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:70px;padding:16px 13px;font-size:13px}}
 @media(min-width:621px) and (max-width:820px){#feed{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#top,nav,.card{transition:none}}
+ 
+/* ===== Babe Han visual reference layout ===== */
+:root{--bg:#061735;--card:#0b2146;--tx:#f5f8ff;--mut:#b8c9e5;--ac:#08a9ff;--navy:#075bd5;--line:#174b8a;--chip:#0b2c5c;--soft:#102e60;--shadow:0 12px 30px rgba(0,0,0,.24)}
+body{background:#061735;color:#f5f8ff;background-image:radial-gradient(ellipse at 50% -30%,#164d94 0,transparent 55%),linear-gradient(180deg,#061735,#04112a)}
+#top{position:relative;background:#061735;border:0;box-shadow:none;backdrop-filter:none}
+#top.hide{transform:none}
+.masthead{background:radial-gradient(ellipse at 75% 45%,rgba(0,132,255,.36),transparent 36%),linear-gradient(110deg,#03102c,#06245a 52%,#03122f);border-bottom:1px solid #087fe4;overflow:hidden;position:relative}
+.mast-inner{max-width:1500px;min-height:218px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:22px;position:relative}
+.brand-lockup{display:flex;align-items:center;gap:12px;position:relative;z-index:2;min-width:0}
+.brand-mark{width:210px;height:190px;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,139,255,.35));flex:none}
+.brand-type{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.brand-name{font-size:clamp(48px,5.2vw,82px);line-height:.95;font-weight:900;font-style:italic;letter-spacing:-.065em;color:#fff;text-shadow:4px 5px 0 #08204c,-3px -2px 0 #168dff,0 8px 16px #000}
+.brand-ribbon{background:linear-gradient(180deg,#ffd943,#ffae00);color:#08152e;font-size:clamp(18px,1.7vw,28px);font-weight:900;font-style:italic;padding:8px 22px;transform:skew(-9deg) rotate(-2deg);box-shadow:0 5px 0 #a95a00;border:2px solid #ffe77b}
+.globe-art{position:absolute;right:220px;top:-45px;width:460px;height:300px;border-radius:50%;opacity:.85;background:radial-gradient(circle at 50% 50%,transparent 0 35%,rgba(0,157,255,.28) 36% 37%,transparent 38% 43%,rgba(0,157,255,.24) 44% 45%,transparent 46%),radial-gradient(ellipse at 50% 50%,rgba(0,115,255,.42),rgba(0,38,105,.08) 63%,transparent 70%);box-shadow:inset 0 0 35px #087cff,0 0 45px #0068d9}
+.globe-art:before,.globe-art:after{content:"";position:absolute;inset:22px 70px;border:1px solid rgba(54,176,255,.6);border-radius:50%;transform:rotate(35deg)}
+.globe-art:after{inset:8px 125px;transform:rotate(-35deg)}
+.head-actions{margin-left:auto;display:flex;gap:20px;align-items:center;position:relative;z-index:3}
+.head-action{display:flex;flex-direction:column;align-items:center;gap:5px;color:#fff;font-size:13px;min-width:68px}
+.round-icon{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:1px solid #087fe8;background:linear-gradient(145deg,#0757a9,#031c4b);box-shadow:0 0 18px rgba(0,137,255,.35);font-size:40px;line-height:1;color:#fff}
+.head-action b{font-size:13px}
+.more-btn{display:none}
+.category-wrap{background:linear-gradient(180deg,#08285b,#041936);border-bottom:1px solid #087fe8;padding:0 22px}
+#chips{max-width:1500px;margin:0 auto;padding:0;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.chip{border-radius:0;background:transparent;border:0;color:#e6f2ff;padding:19px 22px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px}
+.chip:before{font-size:22px;line-height:1}
+.chip[data-cat="Semua"]:before{content:"▦"}.chip[data-cat="Ekonomi"]:before{content:"▥"}.chip[data-cat="Politik"]:before{content:"♜"}.chip[data-cat="Teknologi"]:before{content:"▦"}.chip[data-cat="Bisnis"]:before{content:"▣"}.chip[data-cat="Kriminal"]:before{content:"⬟"}.chip[data-cat="Check Fakta"]:before{content:"✓"}
+.chip.on{background:linear-gradient(180deg,#078dff,#0061ce);color:#fff;box-shadow:inset 0 0 0 1px #3db7ff}
+main{max-width:1500px;margin:0 auto;padding:20px 24px 80px}
+#sbar{background:#0a2450;border-color:#1764b0;color:#fff}
+.feature-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(420px,1fr);gap:14px;margin-bottom:16px}
+.feature-main{position:relative;min-height:470px;border-radius:17px;overflow:hidden;border:1px solid #1765b4;background:#0b2b59;box-shadow:var(--shadow)}
+.feature-main img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.feature-main:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(0,8,24,.95))}
+.feature-copy{position:absolute;z-index:1;left:28px;right:24px;bottom:25px}
+.feature-copy h1{font-size:clamp(24px,2.8vw,42px);line-height:1.12;font-weight:900;color:#fff;text-shadow:0 3px 10px #000;margin:10px 0}
+.feature-copy .meta{color:#e6efff;font-size:15px}
+.feature-side{display:grid;grid-template-rows:repeat(3,1fr);gap:10px}
+.feature-small{display:grid;grid-template-columns:42% 1fr;min-height:145px;border-radius:16px;overflow:hidden;background:linear-gradient(110deg,#0c2a59,#061936);border:1px solid #174c89;box-shadow:var(--shadow)}
+.feature-small img{width:100%;height:100%;min-height:145px;object-fit:cover}
+.feature-small .small-copy{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.feature-small h3{font-size:clamp(16px,1.5vw,23px);line-height:1.18;font-weight:900;color:#fff;margin:5px 0}
+.pill-cat{align-self:flex-start;padding:5px 14px;border-radius:20px;color:#fff;font-size:13px;font-weight:900;background:var(--c,#087cff)}
+.small-meta{color:#c5d5ed;font-size:13px;margin-top:5px}
+.category-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:16px 0}
+.category-tile{height:128px;border-radius:13px;overflow:hidden;position:relative;border:1px solid #087ce5;background:linear-gradient(145deg,#0c4b93,#061a3c);display:flex;align-items:flex-end;padding:12px;color:white;font-weight:900;font-size:17px;text-align:center;justify-content:center;box-shadow:0 5px 14px rgba(0,0,0,.25);background-size:cover;background-position:center}
+.category-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,9,30,.92),rgba(0,20,55,.05) 85%)}
+.category-tile span{position:relative;text-shadow:0 2px 5px #000}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 14px;padding:12px 18px;background:linear-gradient(90deg,#007bff,#073b8a);border:1px solid #2daeff;border-radius:15px;font-size:25px;font-weight:900}
+.section-head button{background:#078cff;color:#fff;border:1px solid #39baff;border-radius:25px;padding:9px 20px;font-size:14px;font-weight:800}
+#feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{background:linear-gradient(150deg,#0b2854,#071a38);border:1px solid #174b88;border-radius:15px;box-shadow:var(--shadow)}
+.img,.ph{aspect-ratio:16/9}
+.cb{padding:15px 17px}
+h2{font-size:18px;color:#fff}
+.sum{color:#b8c9e5}
+.meta{color:#b8c9e5}
+.tag{color:#fff;background:var(--c,#087cff)}
+.read{background:#087ee9}
+.ib{background:#0b2d5e;border-color:#1d5da0;color:#fff}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{background:linear-gradient(145deg,#0b2c60,#061a39);color:#fff;border-color:#1a5b9e}
+.note{background:#0a2b59;color:#dceaff;border-color:#1b75cf}
+.empty{color:#c2d4ef}
+nav{display:none}
+#toast{bottom:25px}
+@media(max-width:900px){
+ .mast-inner{min-height:165px;padding:12px 16px}.brand-mark{width:125px;height:125px}.brand-name{font-size:48px}.brand-ribbon{font-size:17px;padding:6px 13px}
+ .globe-art{right:130px;width:300px;height:210px}.head-actions{gap:8px}.round-icon{width:48px;height:48px;font-size:31px}
+ .chip{padding:15px 14px;font-size:14px}.feature-layout{grid-template-columns:1fr}.feature-main{min-height:380px}.feature-side{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.feature-small{grid-template-columns:1fr;grid-template-rows:110px 1fr}.feature-small img{height:110px;min-height:110px}.feature-small .small-copy{padding:9px}.feature-small h3{font-size:15px}.small-meta{font-size:11px}.category-tile{height:100px;font-size:14px}
+ #feed{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .mast-inner{min-height:110px;padding:9px 12px;gap:5px}.brand-mark{width:80px;height:80px}.brand-lockup{gap:3px}.brand-name{font-size:33px}.brand-ribbon{font-size:11px;padding:4px 9px;border-width:1px;box-shadow:0 3px 0 #a95a00}
+ .globe-art{right:35px;top:-60px;width:190px;height:160px;opacity:.4}
+ .head-actions{gap:2px}.head-action{min-width:38px;font-size:9px}.round-icon{width:34px;height:34px;font-size:23px}.head-action b{font-size:8px}
+ .category-wrap{padding:0 8px}#chips{gap:0}.chip{padding:12px 11px;font-size:12px}.chip:before{font-size:15px}
+ main{padding:13px 12px 90px}.feature-layout{display:block}.feature-main{min-height:300px;margin-bottom:10px}.feature-copy{left:15px;right:14px;bottom:16px}.feature-copy h1{font-size:25px}.feature-copy .meta{font-size:12px}
+ .feature-side{grid-template-columns:1fr;gap:9px}.feature-small{grid-template-columns:37% 1fr;grid-template-rows:100px;min-height:100px}.feature-small img{height:100px;min-height:100px}.feature-small .small-copy{padding:8px 10px}.feature-small h3{font-size:14px}.small-meta{font-size:10px}
+ .category-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-tile{height:100px}
+ .section-head{font-size:18px;padding:10px 12px}.section-head button{font-size:11px;padding:7px 11px}
+ #feed{grid-template-columns:1fr;gap:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav{display:block}nav div{padding:4px 10px 2px}nav button{height:53px}
+}
+
 </style>
 </head>
 <body>
 <header id="top">
-  <div class="bar">
-    <div class="brand" aria-label="Babe Han — Baca Berita Pilihan">
-      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Maskot Babe Han">
-        <circle cx="32" cy="33" r="30" fill="#123d91" stroke="#279bff" stroke-width="2.5"/>
-        <path d="M12 25Q15 7 39 8Q53 9 56 21L48 25Q31 18 12 25Z" fill="#e21b2d" stroke="#8c1020" stroke-width="2" transform="rotate(-17 32 17)"/>
-        <path d="M17 29Q19 17 32 17Q46 17 48 31L45 48Q40 56 31 55Q20 53 18 44Z" fill="#eab184" stroke="#5b2b20" stroke-width="1.8"/>
-        <path d="M23 31q4-4 8 0M36 30q4-4 8 0" fill="none" stroke="#241b19" stroke-width="2" stroke-linecap="round"/>
-        <path d="M28 40q4-5 8 0q6-5 10 0q-4 8-10 3q-5 5-10-1" fill="#211714" stroke="#211714" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M43 40q7-8 12-2q-4 8-10 8" fill="none" stroke="#eab184" stroke-width="4" stroke-linecap="round"/>
-        <path d="M23 51q9 7 20-1" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-      <div class="brand-copy"><div class="logo">Babe Han</div><div class="tagline">Baca Berita Pilihan</div></div>
+  <div class="masthead">
+    <div class="mast-inner">
+      <div class="brand-lockup">
+        <svg class="brand-mark" viewBox="0 0 120 120" role="img" aria-label="Maskot Babe Han">
+          <defs><linearGradient id="badgeBlue" x2="0" y2="1"><stop stop-color="#087cff"/><stop offset="1" stop-color="#03245f"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="57" fill="url(#badgeBlue)" stroke="#19a9ff" stroke-width="4"/>
+          <path d="M13 43Q20 4 76 8Q105 11 111 39L91 47Q57 30 13 43Z" fill="#e51d35" stroke="#071b45" stroke-width="4" transform="rotate(-13 60 26)"/>
+          <path d="M27 54Q30 28 59 27Q91 26 94 58L88 91Q75 108 56 105Q32 101 28 82Z" fill="#efbd91" stroke="#401f1b" stroke-width="3"/>
+          <path d="M40 58q8-8 17 0M67 57q8-8 17 0" fill="none" stroke="#211c1a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M49 76q9-12 17 0q13-11 22 1q-7 16-22 9q-12 9-21-2" fill="#201715"/>
+          <path d="M79 75q17-17 28-5q-8 19-23 19" fill="none" stroke="#efbd91" stroke-width="7" stroke-linecap="round"/>
+          <path d="M46 96q17 10 34-1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-type">
+          <div class="brand-name">Babe Han</div>
+          <div class="brand-ribbon">Baca Berita Pilihan</div>
+        </div>
+      </div>
+      <div class="globe-art" aria-hidden="true"></div>
+      <div class="head-actions">
+        <button class="head-action" id="m-ref"><span class="round-icon">⟳</span><b>Muat Ulang</b></button>
+        <button class="head-action" id="m-search"><span class="round-icon">⌕</span><b>Cari</b></button>
+        <button class="head-action" id="m-home"><span class="round-icon">⌂</span><b>Beranda</b></button>
+      </div>
+      <button class="ib more-btn" id="more" aria-label="Menu lainnya">⋮</button>
     </div>
-    <button class="ib" id="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
   </div>
-  <div id="chips"></div>
+  <div class="category-wrap"><div id="chips"></div></div>
 </header>
 <div id="menu">
   <button id="m-theme">Ganti mode gelap atau terang</button>
@@ -94,6 +190,9 @@ nav button.on{color:var(--ac);background:var(--soft)}
 </div>
 <main>
   <input id="sbar" type="search" placeholder="Cari judul atau topik" aria-label="Cari berita">
+  <section id="feature" class="feature-layout"></section>
+  <section id="category-tiles" class="category-tiles"></section>
+  <div id="section-head" class="section-head"></div>
   <div id="feed"></div>
 </main>
 <nav id="nav"><div>
@@ -239,30 +338,47 @@ function card(i){
   </div></article>`;
 }
 
-function render(){
-  $("#chips").style.display = view === "home" ? "flex" : "none";
-  $("#sbar").style.display = view === "cari" ? "block" : "none";
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
-  $("#chips").innerHTML = ["Semua", ...HOME_CATS].map(c => `<button class="chip ${c === cat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("");
-  let h = "";
-  if (view === "kat"){
-    h = '<div class="grid">' + CATS.map(c => `<button class="tile" style="--c:${COLORS[c]}" data-cat2="${c}">${c}</button>`).join("") + "</div>";
-  } else {
-    let list = items;
-    if (view === "sv") list = saved;
-    if (view === "home" && cat !== "Semua") list = list.filter(i => i.c === cat);
-    if (view === "cari"){ const k = q.toLowerCase(); list = k ? list.filter(i => (i.t + " " + i.d).toLowerCase().includes(k)) : []; }
-    if (loading && view !== "sv") h = '<div class="empty">Memuat berita terbaru…</div>';
-    else {
-      if (loadMessage && (view === "home" || view === "sv")) h += '<div class="note">' + esc(loadMessage) + '</div>';
-      h += list.map(card).join("");
-      if (!list.length) h += `<div class="empty">${view === "sv" ? "Belum ada berita tersimpan. Tekan ikon penanda di kartu berita." : view === "cari" ? (q ? "Tidak ada hasil untuk pencarian ini." : "Ketik kata kunci untuk mencari berita.") : "Belum ada berita di kategori ini."}</div>`;
-    }
-  }
-  $("#feed").innerHTML = h;
-  $("main").style.paddingTop = ($("#top").offsetHeight + 12) + "px";
+function featureCard(i, large=false){
+  const col=COLORS[i.c]||"#087cff";
+  const image=i.img?'<img src="'+esc(i.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'';
+  const meta='<div class="meta">'+esc(i.s)+'　•　'+ago(i.p)+'</div>';
+  if(large) return '<article class="feature-main">'+image+'<div class="feature-copy"><span class="pill-cat" style="--c:'+col+'">'+esc(i.c)+'</span><h1>'+esc(i.t)+'</h1>'+meta+'</div></article>';
+  return '<article class="feature-small">'+(image||'<div class="ph"></div>')+'<div class="small-copy"><span class="pill-cat" style="--c:'+col+'">'+esc(i.c)+'</span><h3>'+esc(i.t)+'</h3><div class="small-meta">'+esc(i.s)+'　•　'+ago(i.p)+'</div></div></article>';
 }
-
+function render(){
+  const homeAll=view==="home"&&cat==="Semua";
+  $("#chips").style.display=view==="home"?"flex":"none";
+  $("#sbar").style.display=view==="cari"?"block":"none";
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  $("#chips").innerHTML=["Semua",...HOME_CATS].map(c=>'<button class="chip '+(c===cat?"on":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");
+  let feature="",tiles="",h="";
+  if(view==="kat"){
+    h='<div class="grid">'+CATS.map(c=>'<button class="tile" style="--c:'+COLORS[c]+'" data-cat2="'+esc(c)+'">'+esc(c)+'</button>').join("")+'</div>';
+  } else {
+    let list=items;
+    if(view==="sv") list=saved;
+    if(view==="home"&&cat!=="Semua") list=list.filter(i=>i.c===cat);
+    if(view==="cari"){const k=q.toLowerCase();list=k?list.filter(i=>(i.t+" "+i.d).toLowerCase().includes(k)):[];}
+    if(homeAll&&!loading&&list.length){
+      feature=featureCard(list[0],true)+'<div class="feature-side">'+list.slice(1,4).map(i=>featureCard(i)).join("")+'</div>';
+      const extras=[["Humor & Lucu","😂"],["Fashion","👗"],["Otomotif","🚘"],["Kesehatan","🩺"],["Kuliner","🍜"],["Travel & Wisata","🏝️"],["Sains & Lingkungan","🌿"]];
+      tiles=extras.map(([c,emoji])=>{const it=items.find(i=>i.c===c&&i.img);const bg=it?'background-image:linear-gradient(0deg,rgba(0,9,30,.8),rgba(0,20,55,.05)),url('+JSON.stringify(it.img)+')':'';return '<button class="category-tile" style="'+bg+'" data-cat2="'+esc(c)+'"><span>'+emoji+'<br>'+esc(c)+'</span></button>';}).join("");
+      h=list.slice(4).map(card).join("");
+    } else if(loading&&view!=="sv") h='<div class="empty">Memuat berita terbaru…</div>';
+    else {
+      if(loadMessage&&(view==="home"||view==="sv"))h='<div class="note">'+esc(loadMessage)+'</div>';
+      h+=list.map(card).join("");
+    }
+    if(!list.length&&!loading)h+='<div class="empty">'+(view==="sv"?"Belum ada berita tersimpan. Tekan ikon penanda di kartu berita.":view==="cari"?(q?"Tidak ada hasil untuk pencarian ini.":"Ketik kata kunci untuk mencari berita."):"Belum ada berita di kategori ini.")+'</div>';
+  }
+  $("#feature").innerHTML=feature;$("#feature").style.display=feature?"grid":"none";
+  $("#category-tiles").innerHTML=tiles;$("#category-tiles").style.display=tiles?"grid":"none";
+  $("#section-head").innerHTML=homeAll&&items.length?'<span>✦　Berita Terbaru</span><button id="see-all">Lihat Semua　»</button>':"";
+  $("#section-head").style.display=$("#section-head").innerHTML?"flex":"none";
+  $("#feed").innerHTML=h;
+  $("#main")?.style;
+  $("main").style.paddingTop="20px";
+}
 function go(v){ view = v; window.scrollTo(0, 0); render(); if (v === "cari") $("#sbar").focus(); }
 
 document.addEventListener("click", e => {
@@ -279,6 +395,9 @@ document.addEventListener("click", e => {
     st("sorotan_saved", saved); render();
   }
   else if (t.id === "more") $("#menu").classList.toggle("open");
+  else if (t.id === "m-search") go("cari");
+  else if (t.id === "m-home") { cat="Semua"; go("home"); }
+  else if (t.id === "see-all") { cat="Semua"; go("home"); }
   else if (t.id === "m-theme"){
     const dark = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#0a1019";
     document.documentElement.dataset.theme = dark ? "light" : "dark"; $("#menu").classList.remove("open");
