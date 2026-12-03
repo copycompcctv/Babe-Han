@@ -974,6 +974,24 @@ nav{
   nav div{margin-bottom:0!important}
   main{padding-bottom:112px!important}
 }
+
+/* Restore floating bottom dock and enable scroll auto-hide */
+nav{
+  left:10px!important;right:10px!important;
+  bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;padding:0!important;
+}
+nav div{
+  width:max-content!important;max-width:calc(100vw - 24px)!important;
+  margin:0 auto!important;padding:0!important;
+}
+nav.hide{transform:translateY(140%)!important}
+@media(max-width:620px){
+  nav{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+  nav div{max-width:calc(100vw - 16px)!important}
+}
 </style>
 </head>
 <body>
@@ -1247,7 +1265,7 @@ addEventListener("scroll", () => {
   const y = scrollY, d = y - lastY;
   if (Math.abs(d) < 8) return;
   const hide = d > 0 && y > 90;
-  $("#top").classList.toggle("hide", hide); $("#nav").classList.remove("hide");
+  $("#top").classList.toggle("hide", hide); $("#nav").classList.toggle("hide", hide);
   if (hide) $("#menu").classList.remove("open");
   lastY = y;
 }, {passive: true});
