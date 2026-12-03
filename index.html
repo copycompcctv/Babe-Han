@@ -693,6 +693,40 @@ nav.hide{transform:none!important}
   nav button svg{width:17px!important;height:17px!important}
 }
 
+
+/* Compact category shortcuts: one-line labels, colorful icons */
+.category-tiles{
+  display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:8px!important;margin:12px 0 14px!important;
+}
+.category-tile{
+  height:58px!important;min-width:0!important;padding:7px 8px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;white-space:nowrap!important;
+  border:1px solid rgba(92,190,255,.42)!important;border-radius:13px!important;
+  color:#f5fbff!important;background:linear-gradient(145deg,#0b3264,#071b3a)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  font-size:12px!important;font-weight:800!important;text-align:center!important;
+}
+.category-tile:before{display:none!important}
+.category-tile span{position:static!important;text-shadow:none!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.category-tile .category-icon{
+  display:block!important;position:static!important;flex:0 0 18px!important;
+  width:18px!important;height:18px!important;stroke:var(--tile-color,#5bd6ff)!important;
+  fill:none!important;stroke-width:2.1!important;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--tile-color,#5bd6ff) 45%,transparent))!important;
+}
+.section-head{justify-content:space-between!important;align-items:center!important;width:100%!important}
+.section-head button{margin-left:auto!important}
+@media(max-width:900px){
+ .category-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+ .category-tile{height:52px!important;font-size:11px!important;padding:6px!important}
+}
+@media(max-width:620px){
+ .category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:10px 0 12px!important}
+ .category-tile{height:46px!important;gap:5px!important;padding:5px 6px!important;font-size:10px!important;border-radius:11px!important}
+ .category-tile .category-icon{width:16px!important;height:16px!important;flex-basis:16px!important}
+}
+
 </style>
 </head>
 <body>
@@ -911,8 +945,8 @@ function render(){
       // Beranda Semua dibatasi seperti tampilan kategori: tampilkan 12 berita terbaru saja.
       const homeList=list.slice(0,12);
       feature=featureCard(homeList[0],true)+'<div class="feature-side">'+homeList.slice(1,4).map(i=>featureCard(i)).join("")+'</div>';
-      const extras=["Humor & Lucu","Fashion","Otomotif","Kesehatan","Kuliner","Travel & Wisata","Sains & Lingkungan"];
-      tiles=extras.map(c=>{const it=items.find(i=>i.c===c&&i.img);const bg=it?'background-image:linear-gradient(0deg,rgba(0,9,30,.8),rgba(0,20,55,.05)),url('+JSON.stringify(it.img)+')':'';return '<button class="category-tile" style="'+bg+'" data-cat2="'+esc(c)+'"><span><b>'+esc(c)+'</b></span></button>';}).join("");
+      const extras=[["Humor & Lucu","Lucu"],["Fashion","Fashion"],["Otomotif","Otomotif"],["Kesehatan","Sehat"],["Kuliner","Kuliner"],["Travel & Wisata","Wisata"],["Sains & Lingkungan","Sains"]];
+      tiles=extras.map(([c,label])=>'<button class="category-tile" style="--tile-color:'+COLORS[c]+'" data-cat2="'+esc(c)+'">'+iconSvg(c)+'<span>'+label+'</span></button>').join("");
       h=homeList.slice(4).map(card).join("");
     } else if(loading&&view!=="sv") h='<div class="empty">Memuat berita terbaru…</div>';
     else {
@@ -923,7 +957,7 @@ function render(){
   }
   $("#feature").innerHTML=feature;$("#feature").style.display=feature?"grid":"none";
   $("#category-tiles").innerHTML=tiles;$("#category-tiles").style.display=tiles?"grid":"none";
-  $("#section-head").innerHTML=homeAll&&items.length?'<span class="section-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg>Berita Terbaru</span><button id="see-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>Lihat Semua</button>':"";
+  $("#section-head").innerHTML=homeAll&&items.length?'<span class="section-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg>Berita Terbaru</span><button id="see-all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lihat Semua</button>':"";
   $("#section-head").style.display=$("#section-head").innerHTML?"flex":"none";
   $("#feed").innerHTML=h;
   $("#main")?.style;
