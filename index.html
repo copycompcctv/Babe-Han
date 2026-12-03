@@ -1051,24 +1051,14 @@ nav.hide{transform:translateY(140%)!important}
  .feature-arrow{width:34px;height:34px;font-size:25px}
 }
 
-/* News feed: four full-size cards in a row, preserving original card styling */
+/* News feed: keep the original card design; only fit four cards per desktop row */
 main{max-width:1900px!important;width:100%!important}
 #feed{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
-#feed .card{min-width:0!important}
-#feed .img,#feed .ph{aspect-ratio:16/9!important}
-#feed .cb{padding:15px 16px 13px!important}
-#feed h2{font-size:18px!important;line-height:1.35!important}
-#feed .sum{font-size:14px!important;line-height:1.5!important}
-#feed .meta{font-size:13px!important}
 @media(min-width:621px) and (max-width:1100px){
   #feed{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:620px){
   #feed{grid-template-columns:1fr!important;gap:12px!important}
-  #feed .cb{padding:13px 14px 12px!important}
-  #feed h2{font-size:16px!important;line-height:1.38!important}
-  #feed .sum{font-size:12px!important;line-height:1.5!important}
-  #feed .meta{font-size:10px!important}
 }
 </style>
 </head>
