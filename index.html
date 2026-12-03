@@ -962,6 +962,18 @@ main{padding-top:8px!important}
  #feed{gap:9px!important}
 }
 
+
+/* Bottom navigation: dock flush to the bottom edge of the page */
+nav{
+  bottom:0!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+}
+#toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:620px){
+  nav{bottom:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
+  nav div{margin-bottom:0!important}
+  main{padding-bottom:112px!important}
+}
 </style>
 </head>
 <body>
