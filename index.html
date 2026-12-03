@@ -1281,6 +1281,32 @@ main{max-width:1900px!important;width:100%!important}
   .more-btn{display:none!important}
 }
 
+
+/* ===== Mobile header package: lift slightly and reduce gap to categories ===== */
+@media(max-width:620px){
+  .masthead{
+    min-height:0!important;height:auto!important;
+    padding:0!important;margin:0!important;
+  }
+  .mast-inner{
+    min-height:96px!important;height:96px!important;
+    padding:4px 12px!important;
+    align-items:center!important;
+    transform:translateY(-3px)!important;
+  }
+  .brand-lockup,
+  .head-actions{transform:translateY(-3px)!important}
+  .category-wrap{
+    margin-top:0!important;
+    padding-top:0!important;
+    padding-bottom:3px!important;
+  }
+  #chips{
+    margin-top:0!important;
+    min-height:43px!important;height:43px!important;
+  }
+}
+
 </style>
 </head>
 <body>
