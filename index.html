@@ -1208,6 +1208,42 @@ main{max-width:1900px!important;width:100%!important}
   .head-actions{gap:2px!important}
   .round-icon{width:29px!important;height:29px!important}
 }
+
+/* Mobile footer: keep Kategori as a clear, equal dock shortcut */
+@media(max-width:620px){
+  #nav{
+    left:8px!important;right:8px!important;
+    bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;
+    width:auto!important;
+  }
+  #nav>div{
+    width:100%!important;max-width:100%!important;
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:7px!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  #nav button{
+    width:100%!important;min-width:0!important;max-width:none!important;
+    flex:none!important;height:53px!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:3px!important;padding:4px 2px!important;
+    border:1px solid rgba(87,177,255,.58)!important;
+    border-radius:15px!important;
+    background:linear-gradient(145deg,rgba(12,54,105,.97),rgba(4,24,55,.98))!important;
+    color:#dcecff!important;
+    box-shadow:0 8px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)!important;
+    font-size:9px!important;font-weight:800!important;line-height:1!important;
+  }
+  #nav button svg{width:18px!important;height:18px!important;flex:none!important}
+  #nav button.on{
+    color:#fff!important;border-color:#58c8ff!important;
+    background:linear-gradient(145deg,#078fe8,#0752ad)!important;
+    box-shadow:0 8px 22px rgba(0,116,225,.34),inset 0 1px 0 rgba(255,255,255,.25)!important;
+  }
+}
 </style>
 </head>
 <body>
