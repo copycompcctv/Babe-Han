@@ -505,6 +505,126 @@ main{padding-top:16px!important}
  .brand-mark{width:88px!important;height:76px!important}
 }
 
+
+/* ===== Unified compact UI scale across all Babe Han views ===== */
+:root{
+  --ui-title:16px;
+  --ui-body:12px;
+  --ui-label:11px;
+  --ui-icon:18px;
+  --ui-radius:15px;
+  --ui-gap:12px;
+}
+.mast-inner{
+  min-height:112px!important;
+  padding:5px 20px!important;
+  gap:14px!important;
+}
+.brand-mark{
+  width:112px!important;
+  height:96px!important;
+  object-fit:contain!important;
+}
+.head-actions{gap:12px!important}
+.head-action{
+  min-width:58px!important;
+  gap:4px!important;
+  font-size:10px!important;
+}
+.head-action b{font-size:10px!important;font-weight:700!important}
+.round-icon{
+  width:42px!important;
+  height:42px!important;
+  border-radius:13px!important;
+}
+.round-icon svg{width:20px!important;height:20px!important}
+.category-wrap{padding:0 14px 6px!important}
+#chips{height:48px!important;min-height:48px!important;border-radius:13px!important}
+.chip{font-size:12px!important;padding:0 12px!important;gap:7px!important}
+.chip .category-icon{width:18px!important;height:18px!important}
+main{padding:14px 18px 112px!important}
+#feed{gap:12px!important}
+.card{border-radius:15px!important}
+.cb{padding:13px 14px 12px!important}
+h2{font-size:16px!important;line-height:1.38!important}
+.sum{font-size:12px!important;line-height:1.5!important}
+.meta{font-size:10px!important;gap:7px!important}
+.read{font-size:11px!important;padding:8px 12px!important}
+.section-head{font-size:18px!important;padding:10px 14px!important;border-radius:13px!important}
+.section-head button{font-size:12px!important;padding:7px 12px!important}
+.category-tiles{gap:10px!important;margin:14px 0!important}
+.category-tile{height:104px!important;font-size:14px!important;border-radius:13px!important}
+.grid{gap:10px!important}
+.tile{min-height:68px!important;padding:13px!important;font-size:13px!important;border-radius:14px!important}
+.tile .category-icon{width:22px!important;height:22px!important}
+nav{
+  display:block;
+  left:10px!important;
+  right:10px!important;
+  bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+  border:1px solid rgba(65,166,255,.38)!important;
+  border-radius:17px!important;
+  overflow:hidden;
+  background:rgba(5,25,57,.96)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.28)!important;
+  padding-bottom:0!important;
+}
+nav div{padding:4px 7px!important}
+nav button{
+  height:48px!important;
+  gap:2px!important;
+  border-radius:11px!important;
+  font-size:10px!important;
+}
+nav button svg{width:18px!important;height:18px!important}
+nav.hide{transform:translateY(130%)!important}
+#toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:900px){
+  .mast-inner{min-height:102px!important;padding:4px 14px!important}
+  .brand-mark{width:100px!important;height:86px!important}
+  .head-actions{gap:9px!important}
+  .head-action{min-width:50px!important}
+  .round-icon{width:38px!important;height:38px!important}
+  .round-icon svg{width:19px!important;height:19px!important}
+  #chips{height:46px!important;min-height:46px!important}
+  .chip{font-size:11.5px!important;padding:0 10px!important}
+  main{padding:12px 14px 108px!important}
+}
+@media(max-width:620px){
+  .mast-inner{min-height:78px!important;padding:3px 10px!important;gap:4px!important}
+  .brand-mark{width:68px!important;height:66px!important}
+  .head-actions{gap:5px!important}
+  .head-action{min-width:38px!important;gap:3px!important;font-size:9px!important}
+  .head-action b{font-size:9px!important}
+  .round-icon{width:31px!important;height:31px!important;border-radius:10px!important}
+  .round-icon svg{width:17px!important;height:17px!important}
+  .category-wrap{padding:0 7px 5px!important}
+  #chips{height:42px!important;min-height:42px!important;border-radius:11px!important}
+  .chip{font-size:10.5px!important;padding:0 9px!important;gap:5px!important}
+  .chip .category-icon{width:16px!important;height:16px!important}
+  main{padding:10px 11px 106px!important}
+  #feed{grid-template-columns:1fr!important;gap:11px!important}
+  .cb{padding:12px 13px 11px!important}
+  h2{font-size:16px!important}
+  .sum{font-size:12px!important}
+  .feature-main{min-height:280px!important}
+  .feature-copy{left:14px!important;right:13px!important;bottom:14px!important}
+  .feature-copy h1{font-size:22px!important}
+  .feature-side{gap:8px!important}
+  .feature-small{min-height:92px!important;grid-template-rows:92px!important}
+  .feature-small img{height:92px!important;min-height:92px!important}
+  .feature-small h3{font-size:13px!important}
+  .small-meta{font-size:10px!important}
+  .category-tiles{gap:8px!important}
+  .category-tile{height:92px!important;font-size:13px!important}
+  .section-head{font-size:16px!important;padding:9px 11px!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .tile{min-height:64px!important;padding:11px!important;font-size:12px!important;gap:9px!important}
+  nav div{padding:3px 5px!important}
+  nav button{height:45px!important;font-size:9px!important}
+  nav button svg{width:17px!important;height:17px!important}
+}
+
 </style>
 </head>
 <body>
