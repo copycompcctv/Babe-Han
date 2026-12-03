@@ -122,7 +122,7 @@ const SOURCES = {
   "Pendidikan":[["Antara Humaniora","https://www.antaranews.com/rss/humaniora.xml"],["Kompas Edukasi","https://edukasi.kompas.com/rss"],["CNN Indonesia","https://www.cnnindonesia.com/edukasi/rss"]],
   "Gaya Hidup":[["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"],["CNN Indonesia","https://www.cnnindonesia.com/gaya-hidup/rss"],["Liputan6","https://www.liputan6.com/rss"]],
   "Viral":[["Detik","https://rss.detik.com/index.php/detikcom"],["Suara.com","https://www.suara.com/rss"],["Liputan6","https://www.liputan6.com/rss"]],
-  "Kriminal":[["Antara Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik News","https://rss.detik.com/index.php/detiknews"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]],
+  "Kriminal":[["ANTARA Kriminalitas","https://www.antaranews.com/rss/metro-kriminalitas.xml"],["Indowarta Kriminal","https://indowarta.com/rss/category/kriminal"],["Detik News","https://news.detik.com/berita/rss"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]],
   "Check Fakta":[["TurnBackHoax - Mafindo","https://turnbackhoax.id/feed/"],["Kompas Cek Fakta","https://www.kompas.com/cekfakta/rss"],["Tempo Cek Fakta","https://cekfakta.tempo.co/rss"]],
   "Humor & Lucu":[["Mojok","https://mojok.co/feed/"],["Hipwee","https://www.hipwee.com/feed/"],["Ngopibareng","https://www.ngopibareng.id/feed"]],
   "Fashion":[["Fimela","https://www.fimela.com/rss"],["Beautynesia","https://www.beautynesia.id/rss"],["Antara Lifestyle","https://www.antaranews.com/rss/lifestyle.xml"]],
@@ -161,6 +161,12 @@ function ago(ms){
 }
 function toast(t){ const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 2200); }
 
+function isCrimeNews(item){
+  const text = (item.t + " " + item.d).toLowerCase();
+  const crimeTerms = /\\b(pembunuh|pembunuhan|dibunuh|membunuh|penganiayaan|penganiaya|pengeroyokan|perampokan|perampok|begal|pencurian|pencuri|mencuri|curanmor|penjambretan|jambret|penipuan|menipu|penggelapan|korupsi|suap|gratifikasi|pemerasan|pemerkosaan|pelecehan seksual|kekerasan seksual|narkoba|narkotika|sabu|ganja|penyelundupan|perdagangan orang|penculikan|penyekapan|penembakan|penusukan|pembacokan|penikaman|pembakaran|tersangka|terdakwa|terpidana|ditangkap|penangkapan|ditahan|penahanan|buron|dpo|judi online|judol|phishing|scam|kejahatan siber|kejahatan digital|kasus kriminal|aksi kriminal|pelaku kejahatan|reskrim|polisi ungkap|polisi menangkap|polisi amankan pelaku|operasi tangkap tangan|ott kpk)\\b/i;
+  return crimeTerms.test(text);
+}
+
 async function fetchFeed(name, url, category){
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 14000);
@@ -174,7 +180,7 @@ async function fetchFeed(name, url, category){
       img: i.thumbnail || (i.enclosure && i.enclosure.link) || "",
       d: clean(i.description || i.content),
       p: new Date(i.pubDate || "").getTime()
-    })).filter(i => i.t && i.l && /^https?:\/\//i.test(i.l));
+    })).filter(i => i.t && i.l && /^https?:\/\//i.test(i.l) && (category !== "Kriminal" || isCrimeNews(i)));
   } finally { clearTimeout(timer); }
 }
 
