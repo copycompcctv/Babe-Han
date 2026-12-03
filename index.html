@@ -858,6 +858,33 @@ nav.hide{transform:none!important}
  .section-head .title-emoji{font-size:14px!important}
 }
 
+
+/* Brand headline typography and two-color treatment */
+.brand-copy{gap:8px!important;max-width:560px!important}
+.brand-copy strong{
+ display:block!important;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif!important;
+ font-size:clamp(20px,2.15vw,30px)!important;font-weight:900!important;
+ line-height:1.18!important;letter-spacing:-.035em!important;
+ color:#f4fbff!important;text-shadow:0 2px 12px rgba(0,0,0,.25)!important;
+}
+.brand-copy .brand-line-main{color:#f7fcff!important}
+.brand-copy .brand-line-accent{color:#43d6d0!important}
+.brand-copy small{
+ font-family:"Segoe UI",Arial,sans-serif!important;font-size:11px!important;
+ font-weight:900!important;letter-spacing:.17em!important;
+ color:#43d6d0!important;line-height:1.25!important;
+}
+@media(max-width:900px){
+ .brand-copy{max-width:390px!important;gap:6px!important}
+ .brand-copy strong{font-size:clamp(15px,2vw,21px)!important}
+ .brand-copy small{font-size:9px!important;letter-spacing:.12em!important}
+}
+@media(max-width:620px){
+ .brand-copy{max-width:calc(100vw - 170px)!important;gap:4px!important}
+ .brand-copy strong{font-size:11px!important;line-height:1.2!important;letter-spacing:-.02em!important}
+ .brand-copy small{font-size:6.5px!important;letter-spacing:.055em!important}
+}
+
 </style>
 </head>
 <body>
@@ -867,8 +894,7 @@ nav.hide{transform:none!important}
       <div class="brand-lockup">
         <img class="brand-mark" src="Babe%20Han%20Mascot%20Logo%20on%20Transparent%20Background.png" alt="Logo Babe Han">
         <div class="brand-copy">
-          <strong>Kabar Pilihan, Lebih Dekat.</strong>
-          <span>Berita Indonesia dan dunia, dirangkum untuk Anda.</span>
+          <strong><span class="brand-line-main">Rangkuman Berita Pilihan</span> <span class="brand-line-accent">Nasional &amp; Internasional</span></strong>
           <small>AKTUAL • INFORMATIF • TERPERCAYA</small>
         </div>
       </div>
