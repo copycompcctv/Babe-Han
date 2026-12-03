@@ -150,6 +150,13 @@ nav{display:none}
  nav{display:block}nav div{padding:4px 10px 2px}nav button{height:53px}
 }
 
+.brand-mark{width:220px;height:205px;filter:drop-shadow(0 5px 12px rgba(0,139,255,.45))}
+.round-icon svg{width:34px;height:34px;stroke:#fff;stroke-width:2.2}
+.globe-art{right:250px;top:-34px;width:400px;height:330px;border-radius:50%;opacity:.95;background:radial-gradient(ellipse at 34% 37%,#5bcaff 0 2%,transparent 3%),radial-gradient(ellipse at 60% 28%,#087bdf 0 7%,transparent 8%),radial-gradient(ellipse at 48% 54%,#075fc3 0 17%,transparent 18%),radial-gradient(ellipse at 66% 64%,#0a4a9a 0 11%,transparent 12%),radial-gradient(circle at 45% 45%,#0875d5,#063b8d 58%,#031a4b 73%);box-shadow:inset -20px -12px 40px #031944,inset 12px 10px 28px #22aaff,0 0 45px #0068d9}
+.globe-art:before{inset:0;border:2px solid rgba(64,181,255,.55);box-shadow:inset 0 0 20px #1aa6ff}.globe-art:after{inset:14px 90px;border:2px solid rgba(64,181,255,.35)}
+.more-btn svg{width:24px;height:24px}
+@media(max-width:900px){.brand-mark{width:145px;height:140px}.globe-art{right:170px;width:300px;height:250px}}
+@media(max-width:620px){.brand-mark{width:82px;height:82px}.globe-art{right:35px;top:-60px;width:190px;height:160px}.round-icon svg{width:23px;height:23px}}
 </style>
 </head>
 <body>
@@ -157,28 +164,30 @@ nav{display:none}
   <div class="masthead">
     <div class="mast-inner">
       <div class="brand-lockup">
-        <svg class="brand-mark" viewBox="0 0 120 120" role="img" aria-label="Maskot Babe Han">
-          <defs><linearGradient id="badgeBlue" x2="0" y2="1"><stop stop-color="#087cff"/><stop offset="1" stop-color="#03245f"/></linearGradient></defs>
-          <circle cx="60" cy="60" r="57" fill="url(#badgeBlue)" stroke="#19a9ff" stroke-width="4"/>
-          <path d="M13 43Q20 4 76 8Q105 11 111 39L91 47Q57 30 13 43Z" fill="#e51d35" stroke="#071b45" stroke-width="4" transform="rotate(-13 60 26)"/>
-          <path d="M27 54Q30 28 59 27Q91 26 94 58L88 91Q75 108 56 105Q32 101 28 82Z" fill="#efbd91" stroke="#401f1b" stroke-width="3"/>
-          <path d="M40 58q8-8 17 0M67 57q8-8 17 0" fill="none" stroke="#211c1a" stroke-width="4" stroke-linecap="round"/>
-          <path d="M49 76q9-12 17 0q13-11 22 1q-7 16-22 9q-12 9-21-2" fill="#201715"/>
-          <path d="M79 75q17-17 28-5q-8 19-23 19" fill="none" stroke="#efbd91" stroke-width="7" stroke-linecap="round"/>
-          <path d="M46 96q17 10 34-1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <div class="brand-type">
+        <svg class="brand-mark" viewBox="0 0 220 210" role="img" aria-label="Maskot Babe Han">
+<defs><radialGradient id="logoDisc" cx="48%" cy="40%"><stop stop-color="#159cff"/><stop offset=".72" stop-color="#0750ae"/><stop offset="1" stop-color="#031c55"/></radialGradient><linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#ffd7ad"/><stop offset="1" stop-color="#d98d62"/></linearGradient><linearGradient id="cap" x2="0" y2="1"><stop stop-color="#ff334c"/><stop offset="1" stop-color="#a90020"/></linearGradient></defs>
+<circle cx="108" cy="105" r="99" fill="url(#logoDisc)" stroke="#13baff" stroke-width="7"/><circle cx="108" cy="105" r="89" fill="none" stroke="#75d9ff" stroke-opacity=".4" stroke-width="2"/>
+<path d="M31 82Q18 31 76 12Q133 -6 178 34L195 64Q166 72 145 88Q105 57 31 94Z" fill="#071b42" stroke="#071b42" stroke-width="8" stroke-linejoin="round"/>
+<path d="M27 78Q22 28 76 12Q130 -5 176 33L190 59Q163 67 144 82Q99 53 29 91Z" fill="url(#cap)" stroke="#071b42" stroke-width="5" stroke-linejoin="round"/>
+<path d="M38 89Q40 52 75 44Q124 29 154 62Q172 86 160 140Q151 181 111 188Q62 188 43 151Z" fill="#17151b"/>
+<path d="M48 91Q51 58 83 55Q127 49 148 77Q160 99 149 143Q139 175 108 178Q68 176 53 146Z" fill="url(#skin)" stroke="#713b2b" stroke-width="3"/>
+<path d="M65 98Q79 83 94 98M112 97Q127 82 141 97" fill="none" stroke="#211a19" stroke-width="8" stroke-linecap="round"/>
+<path d="M101 106L95 124L108 127" fill="none" stroke="#a65d45" stroke-width="4" stroke-linecap="round"/>
+<path d="M69 137Q84 123 101 137Q117 122 137 136Q129 157 107 153Q86 161 69 137Z" fill="#171316"/><path d="M73 136Q83 130 96 139Q106 129 119 137" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M144 138Q169 119 187 132Q198 142 184 158Q172 169 153 155" fill="url(#skin)" stroke="#713b2b" stroke-width="4" stroke-linecap="round"/><path d="M168 135Q177 124 187 132M165 142Q153 132 143 139" fill="none" stroke="#713b2b" stroke-width="4" stroke-linecap="round"/>
+<path d="M78 171Q106 188 135 169M56 184Q108 205 157 180" fill="none" stroke="#fff0df" stroke-width="5" stroke-linecap="round"/>
+</svg>        <div class="brand-type">
           <div class="brand-name">Babe Han</div>
           <div class="brand-ribbon">Baca Berita Pilihan</div>
         </div>
       </div>
       <div class="globe-art" aria-hidden="true"></div>
       <div class="head-actions">
-        <button class="head-action" id="m-ref"><span class="round-icon">⟳</span><b>Muat Ulang</b></button>
-        <button class="head-action" id="m-search"><span class="round-icon">⌕</span><b>Cari</b></button>
-        <button class="head-action" id="m-home"><span class="round-icon">⌂</span><b>Beranda</b></button>
+        <button class="head-action" id="m-ref" aria-label="Muat ulang berita"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19 12a8 8 0 1 1-2.34-5.66L20 9"/></svg></span><b>Muat Ulang</b></button>
+        <button class="head-action" id="m-search" aria-label="Cari berita"><span class="round-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><b>Cari</b></button>
+        <button class="head-action" id="m-home" aria-label="Beranda"><span class="round-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9M9 21v-7h6v7"/></svg></span><b>Beranda</b></button>
       </div>
-      <button class="ib more-btn" id="more" aria-label="Menu lainnya">⋮</button>
+      <button class="ib more-btn" id="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
     </div>
   </div>
   <div class="category-wrap"><div id="chips"></div></div>
