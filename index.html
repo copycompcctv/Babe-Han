@@ -885,6 +885,67 @@ nav.hide{transform:none!important}
  .brand-copy small{font-size:6.5px!important;letter-spacing:.055em!important}
 }
 
+
+/* Header compact: logo langsung diikuti judul, tanpa kolom/tagline terpisah */
+.mast-inner{
+  min-height:104px!important;
+  padding:7px 22px!important;
+  gap:12px!important;
+}
+.brand-lockup{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  gap:8px!important;
+  align-items:center!important;
+}
+.brand-mark{
+  width:86px!important;height:82px!important;
+  flex:0 0 86px!important;
+  object-fit:contain!important;
+}
+.brand-copy{
+  display:flex!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  gap:0!important;
+  align-items:flex-start!important;
+}
+.brand-copy strong{
+  display:block!important;
+  font-size:clamp(15px,1.55vw,22px)!important;
+  line-height:1.18!important;
+  font-weight:900!important;
+  letter-spacing:-.025em!important;
+  white-space:normal!important;
+}
+.brand-copy strong span{display:inline!important;font-size:inherit!important;line-height:inherit!important}
+.brand-copy .brand-line-main{color:#fff!important}
+.brand-copy .brand-line-accent{color:#55d7e8!important}
+.brand-copy small{display:none!important}
+.head-actions{flex:0 0 auto!important;margin-left:auto!important;gap:12px!important}
+@media(max-width:900px){
+  .mast-inner{min-height:88px!important;padding:6px 14px!important;gap:7px!important}
+  .brand-lockup{gap:6px!important}
+  .brand-mark{width:70px!important;height:68px!important;flex-basis:70px!important}
+  .brand-copy strong{font-size:clamp(12px,2vw,16px)!important;line-height:1.16!important}
+  .head-actions{gap:6px!important}
+}
+@media(max-width:620px){
+  .mast-inner{min-height:76px!important;padding:5px 10px!important;gap:5px!important}
+  .brand-lockup{gap:5px!important;flex:1 1 0!important}
+  .brand-mark{width:56px!important;height:56px!important;flex-basis:56px!important}
+  .brand-copy{max-width:none!important;overflow:visible!important}
+  .brand-copy strong{font-size:11px!important;line-height:1.18!important;letter-spacing:-.02em!important}
+  .head-actions{gap:3px!important}
+  .head-action{min-width:30px!important}
+  .round-icon{width:31px!important;height:31px!important;border-radius:10px!important}
+  .round-icon svg{width:17px!important;height:17px!important}
+  .head-action b{font-size:7px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1107,7 +1168,7 @@ function render(){
       // Beranda Semua dibatasi seperti tampilan kategori: tampilkan 12 berita terbaru saja.
       const homeList=list.slice(0,12);
       feature=featureCard(homeList[0],true)+'<div class="feature-side">'+homeList.slice(1,4).map(i=>featureCard(i)).join("")+'</div>';
-      const extras=[["Humor & Lucu","Lucu","😄"],["Fashion","Fashion","👕"],["Otomotif","Otomotif","🚘"],["Kesehatan","Sehat","💚"],["Kuliner","Kuliner","🍜"],["Travel & Wisata","Wisata","🛫"],["Sains & Lingkungan","Sains","🌿"]];
+      const extras=[["Humor & Lucu","Lucu","😄"],["Fashion","Fashion","👕"],["Otomotif","Otomotif","🚘"],["Kesehatan","Kesehatan","💚"],["Kuliner","Kuliner","🍜"],["Travel & Wisata","Wisata","🛫"],["Sains & Lingkungan","Sains","🌿"]];
       tiles=extras.map(([c,label,emoji])=>'<button class="category-tile" style="--tile-color:'+COLORS[c]+'" data-cat2="'+esc(c)+'"><span class="tile-emoji" aria-hidden="true">'+emoji+'</span><span>'+label+'</span></button>').join("");
       h=homeList.slice(4).map(card).join("");
     } else if(loading&&view!=="sv") h='<div class="empty">Memuat berita terbaru…</div>';
