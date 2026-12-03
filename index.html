@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorotan – Berita dari banyak sumber</title>
+<meta name="theme-color" content="#0e1726">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--tx:#0e1726;--mut:#5b6678;--ac:#2f5bff;--line:#e3e6ec;--chip:#e8ebf2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1019;--card:#121b2a;--tx:#e9eef7;--mut:#93a0b5;--ac:#7c9bff;--line:#1f2b3f;--chip:#1a2538}}
+:root[data-theme=dark]{--bg:#0a1019;--card:#121b2a;--tx:#e9eef7;--mut:#93a0b5;--ac:#7c9bff;--line:#1f2b3f;--chip:#1a2538}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#top{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top,0px);transition:transform .25s;border-bottom:1px solid var(--line)}
+#top.hide{transform:translateY(-100%)}
+.bar{max-width:720px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo i{font-style:normal;color:var(--ac)}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ib:active{background:var(--chip)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#chips{max-width:720px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;background:var(--chip);font-size:14px;font-weight:500;color:var(--mut)}
+.chip.on{background:var(--tx);color:var(--bg);font-weight:700}
+#menu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);right:10px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;min-width:200px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:none}
+#menu.open{display:block}
+#menu button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:10px;font-size:15px}
+#menu button:active{background:var(--chip)}
+main{max-width:720px;margin:0 auto;padding:12px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+#sbar{display:none;width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;margin-bottom:12px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}
+.img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--chip)}
+.ph{width:100%;aspect-ratio:16/9;display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff}
+.cb{padding:14px 16px 12px}
+.meta{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.tag{font-weight:700;color:var(--c)}
+.meta span:nth-child(n+3):before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--mut);margin-right:8px;vertical-align:middle}
+h2{font-size:18px;line-height:1.32;letter-spacing:-.01em;font-weight:800}
+.sum{font-size:14.5px;color:var(--mut);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.act{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.read{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.on-s svg{fill:var(--ac);stroke:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;padding:20px 16px;text-align:left;font-weight:700;font-size:16px}
+.note,.empty{text-align:center;color:var(--mut);font-size:14px;padding:18px 12px}
+.note{background:var(--chip);border-radius:12px;margin-bottom:12px;padding:10px 14px;text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);transition:transform .25s}
+nav.hide{transform:translateY(100%)}
+nav div{max-width:720px;margin:0 auto;display:flex}
+nav button{flex:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:500;color:var(--mut)}
+nav button.on{color:var(--ac);font-weight:700}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:40;display:none}
+@media (prefers-reduced-motion:reduce){#top,nav{transition:none}}
+@media (min-width:720px){.card{display:grid;grid-template-columns:240px 1fr}.img,.ph{height:100%;aspect-ratio:auto;min-height:170px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <div class="logo">Soro<i>tan</i></div>
+    <button class="ib" id="more" aria-label="Menu lainnya"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
+  </div>
+  <div id="chips"></div>
+</header>
+<div id="menu">
+  <button id="m-theme">Ganti mode gelap atau terang</button>
+  <button id="m-ref">Muat ulang berita</button>
+  <button id="m-about">Tentang portal ini</button>
+</div>
+<main>
+  <input id="sbar" type="search" placeholder="Cari judul atau topik" aria-label="Cari berita">
+  <div id="feed"></div>
+</main>
+<nav id="nav"><div>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-v="kat"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Kategori</button>
+  <button data-v="cari"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Cari</button>
+  <button data-v="sv"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Simpan</button>
+</div></nav>
+<div id="toast"></div>
+
+<script>
+/* ====== PENGATURAN: ubah nama portal di <title> dan .logo, tambah sumber di sini ====== */
+const API = "https://api.rss2json.com/v1/api.json?rss_url=";
+const SOURCES = {
+  "Ekonomi":  [["Antara","https://www.antaranews.com/rss/ekonomi.xml"],["CNN Indonesia","https://www.cnnindonesia.com/ekonomi/rss"]],
+  "Keuangan": [["Detik Finance","https://rss.detik.com/index.php/finance"]],
+  "Politik":  [["Antara","https://www.antaranews.com/rss/politik.xml"],["CNN Indonesia","https://www.cnnindonesia.com/nasional/rss"]],
+  "Cyber":    [["The Hacker News","https://feeds.feedburner.com/TheHackersNews"],["BleepingComputer","https://www.bleepingcomputer.com/feed/"]],
+  "Crypto":   [["Cointelegraph","https://cointelegraph.com/rss"],["CoinDesk","https://www.coindesk.com/arc/outboundfeeds/rss/"]],
+  "Viral":    [["Detik","https://rss.detik.com/index.php/detikcom"]],
+  "Kriminal": [["Antara Hukum","https://www.antaranews.com/rss/hukum.xml"],["Detik News","https://rss.detik.com/index.php/detiknews"]]
+};
+const COLORS = {Ekonomi:"#0f9d78",Keuangan:"#2f5bff",Politik:"#c2410c",Cyber:"#7c3aed",Crypto:"#d99a00",Viral:"#e11d74",Kriminal:"#b91c1c"};
+const CATS = Object.keys(SOURCES);
+/* ======================================================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ls(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d } catch(e){ return d } }
+function st(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch(e){} }
+
+let items = [], cat = "Semua", view = "home", q = "", demo = false, loading = true;
+let saved = ls("sorotan_saved", []);
+
+function clean(h){
+  const t = document.createElement("div"); t.innerHTML = h || "";
+  const s = (t.textContent || "").replace(/\s+/g, " ").trim();
+  return s.length > 170 ? s.slice(0, 167).trimEnd() + "…" : s;
+}
+function ago(ms){
+  const m = Math.floor((Date.now() - ms) / 60000);
+  if (!isFinite(m) || m < 0) return "";
+  if (m < 60) return (m || 1) + " menit lalu";
+  if (m < 1440) return Math.floor(m / 60) + " jam lalu";
+  return Math.floor(m / 1440) + " hari lalu";
+}
+function toast(t){ const e = $("#toast"); e.textContent = t; e.style.display = "block"; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = "none", 2200); }
+
+async function loadAll(){
+  loading = true; render();
+  const jobs = [];
+  CATS.forEach(c => SOURCES[c].forEach(([name, url]) => jobs.push(
+    fetch(API + encodeURIComponent(url)).then(r => r.json()).then(j => {
+      if (j.status !== "ok") throw new Error("feed");
+      return j.items.slice(0, 8).map(i => ({
+        t: i.title, l: i.link, c, s: name,
+        img: i.thumbnail || (i.enclosure && i.enclosure.link) || "",
+        d: clean(i.description || i.content),
+        p: new Date((i.pubDate || "").replace(" ", "T") + "Z").getTime()
+      }));
+    })
+  )));
+  const res = await Promise.allSettled(jobs);
+  items = res.filter(r => r.status === "fulfilled").flatMap(r => r.value).filter(i => i.t && i.l);
+  items.sort((a, b) => (b.p || 0) - (a.p || 0));
+  demo = items.length === 0;
+  if (demo) items = demoData();
+  loading = false; render();
+}
+
+function demoData(){
+  const d = [
+    ["Ekonomi","Rupiah menguat tipis, pelaku pasar menanti data inflasi pekan ini","Nilai tukar rupiah ditutup menguat di tengah sentimen positif pasar Asia.","Contoh Sumber"],
+    ["Keuangan","Bursa saham dibuka hijau, sektor perbankan jadi penopang indeks","Indeks acuan naik di awal perdagangan dengan volume transaksi meningkat.","Contoh Sumber"],
+    ["Politik","DPR bahas rancangan aturan baru, publik diminta ikut mengawal","Pembahasan memasuki tahap pendalaman dengan melibatkan sejumlah pakar.","Contoh Sumber"],
+    ["Cyber","Celah keamanan kritis ditemukan, pengguna diminta segera perbarui perangkat","Peneliti merilis peringatan dan pembaruan keamanan untuk menutup celah tersebut.","Contoh Sumber"],
+    ["Crypto","Bitcoin bergerak sideways, investor menunggu arah pasar berikutnya","Aset kripto utama bergerak terbatas dengan volume perdagangan menurun.","Contoh Sumber"],
+    ["Viral","Video warga bantu pengendara terjebak banjir ramai dibicarakan warganet","Unggahan itu dibagikan ribuan kali dan menuai banyak pujian.","Contoh Sumber"],
+    ["Kriminal","Polisi ungkap jaringan penipuan online, belasan tersangka diamankan","Barang bukti berupa ponsel dan rekening diamankan untuk pemeriksaan lanjutan.","Contoh Sumber"]
+  ];
+  return d.map((x, i) => ({c: x[0], t: x[1], d: x[2], s: x[3], l: "#", img: "", p: Date.now() - i * 3600e3 * 1.5}));
+}
+
+function card(i){
+  const col = COLORS[i.c] || "#2f5bff";
+  const isS = saved.some(s => s.l === i.l);
+  const pic = i.img
+    ? `<img class="img" src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;ph&quot; style=&quot;background:${col}&quot;>${esc(i.c[0])}</div>'">`
+    : `<div class="ph" style="background:${col}">${esc(i.c[0])}</div>`;
+  return `<article class="card" style="--c:${col}">${pic}<div class="cb">
+    <div class="meta"><span class="tag">${esc(i.c)}</span><span>${esc(i.s)}</span><span>${ago(i.p)}</span></div>
+    <h2>${esc(i.t)}</h2><p class="sum">${esc(i.d)}</p>
+    <div class="act"><a class="read" href="${esc(i.l)}" target="_blank" rel="noopener noreferrer">Baca selengkapnya</a>
+    <button class="ib ${isS ? "on-s" : ""}" data-save="${esc(i.l)}" aria-label="Simpan berita"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
+  </div></article>`;
+}
+
+function render(){
+  $("#chips").style.display = view === "home" ? "flex" : "none";
+  $("#sbar").style.display = view === "cari" ? "block" : "none";
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === view));
+  $("#chips").innerHTML = ["Semua", ...CATS].map(c => `<button class="chip ${c === cat ? "on" : ""}" data-cat="${c}">${c}</button>`).join("");
+  let h = "";
+  if (view === "kat"){
+    h = '<div class="grid">' + CATS.map(c => `<button class="tile" style="--c:${COLORS[c]}" data-cat2="${c}">${c}</button>`).join("") + "</div>";
+  } else {
+    let list = items;
+    if (view === "sv") list = saved;
+    if (view === "home" && cat !== "Semua") list = list.filter(i => i.c === cat);
+    if (view === "cari"){ const k = q.toLowerCase(); list = k ? list.filter(i => (i.t + " " + i.d).toLowerCase().includes(k)) : []; }
+    if (loading && view !== "sv") h = '<div class="empty">Memuat berita terbaru…</div>';
+    else {
+      if (demo && view === "home") h += '<div class="note">Berita asli belum bisa dimuat, jadi ini tampilan contoh. Pastikan internet aktif lalu pilih Muat ulang di menu titik tiga.</div>';
+      h += list.map(card).join("");
+      if (!list.length) h += `<div class="empty">${view === "sv" ? "Belum ada berita tersimpan. Tekan ikon penanda di kartu berita." : view === "cari" ? (q ? "Tidak ada hasil untuk pencarian ini." : "Ketik kata kunci untuk mencari berita.") : "Belum ada berita di kategori ini."}</div>`;
+    }
+  }
+  $("#feed").innerHTML = h;
+  $("main").style.paddingTop = ($("#top").offsetHeight + 12) + "px";
+}
+
+function go(v){ view = v; window.scrollTo(0, 0); render(); if (v === "cari") $("#sbar").focus(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); 
+  if (!e.target.closest("#menu") && !e.target.closest("#more")) $("#menu").classList.remove("open");
+  if (!t) return;
+  if (t.dataset.v) go(t.dataset.v);
+  else if (t.dataset.cat){ cat = t.dataset.cat; render(); }
+  else if (t.dataset.cat2){ cat = t.dataset.cat2; go("home"); }
+  else if (t.dataset.save){
+    const l = t.dataset.save, idx = saved.findIndex(s => s.l === l);
+    if (idx > -1){ saved.splice(idx, 1); toast("Dihapus dari simpanan"); }
+    else { const it = items.find(i => i.l === l); if (it){ saved.unshift(it); toast("Berita disimpan"); } }
+    st("sorotan_saved", saved); render();
+  }
+  else if (t.id === "more") $("#menu").classList.toggle("open");
+  else if (t.id === "m-theme"){
+    const dark = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#0a1019";
+    document.documentElement.dataset.theme = dark ? "light" : "dark"; $("#menu").classList.remove("open");
+  }
+  else if (t.id === "m-ref"){ $("#menu").classList.remove("open"); loadAll(); }
+  else if (t.id === "m-about"){ $("#menu").classList.remove("open"); toast("Portal agregator: berita dari sumber aslinya"); }
+});
+$("#sbar").addEventListener("input", e => { q = e.target.value.trim(); render(); });
+
+let lastY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY, d = y - lastY;
+  if (Math.abs(d) < 8) return;
+  const hide = d > 0 && y > 90;
+  $("#top").classList.toggle("hide", hide); $("#nav").classList.toggle("hide", hide);
+  if (hide) $("#menu").classList.remove("open");
+  lastY = y;
+}, {passive: true});
+
+loadAll();
+</script>
+</body>
+</html>
