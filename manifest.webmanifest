@@ -9,8 +9,8 @@
   "theme_color": "#0e1726",
   "icons": [
     {
-      "src": "./Babe%20Han%20Mascot%20Logo%20on%20Transparent%20Background.png?v=20261204",
-      "sizes": "any",
+      "src": "./babe-han-app-icon.png?v=20261204-2",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }
